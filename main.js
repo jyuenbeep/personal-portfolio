@@ -21,7 +21,7 @@
   // width taken on the right by the art widget (300) + one column of icons (88) + gaps
   const RIGHT_RAIL = 16 + 300 + 12 + 88;
   // width taken on the left by the staggered company icons
-  const LEFT_RAIL = 28 + 76 + 88 + 16;
+  const LEFT_RAIL = 28 + 96 + 112 + 16;
   const STORE = { win: "jy.window", hist: "jy.history", icons: "jy.icons" };
 
   const store = {
@@ -102,7 +102,7 @@ That same eye for detail is why I build keyboards, sketch, and model in Blender:
 
 ## spec
 - **role**    software engineer · student
-- **school**  georgia tech · cs '28
+- **school**  georgia tech · cs '27
 - **focus**   cybersecurity · systems
 - **stack**   typescript · react · python
 - **based**   atlanta, ga
@@ -121,7 +121,7 @@ ${skills.map((s) => "`" + s + "`").join("  ")}`,
     education: `# Georgia Institute of Technology
 <span class="tagline">B.S. Computer Science · Aug 2024 — May 2027 · GPA 3.67</span>
 
-Concentrations in **Cybersecurity** and **System Architecture**.
+Concentrations in **Cybersecurity** and **System Architecture**, with a minor in **Financial Technology**.
 
 ## coursework
 - Data Structures & Algorithms
@@ -177,7 +177,7 @@ ${p.desc}
 - **repo**   [${p.repo.replace("https://", "")}](${p.repo})`;
 
   const resumeMd = () => `# Jasmine Yuen
-<span class="tagline">CS @ Georgia Tech '28 · cybersecurity & systems · jasminey023@gmail.com</span>
+<span class="tagline">CS @ Georgia Tech '27 · cybersecurity & systems · fintech minor · jasminey023@gmail.com</span>
 
 ## experience
 ${experience.map((e) => `### ${e.role} — ${e.co}\n<span class="tagline">${e.date}</span>\n${e.points.map((p) => "- " + p).join("\n")}`).join("\n\n")}
@@ -187,7 +187,7 @@ ${projects.map((p) => `### ${p.name}\n<span class="tagline">${p.stack}</span>\n-
 
 ## education
 ### Georgia Institute of Technology
-<span class="tagline">B.S. Computer Science · May 2027 · GPA 3.67</span>
+<span class="tagline">B.S. Computer Science · Minor in FinTech · May 2027 · GPA 3.67</span>
 
 ## skills
 ${skills.join(" · ")}`;
@@ -515,7 +515,7 @@ ${skills.join(" · ")}`;
       <div class="welcome__grid">
         <img class="welcome__photo" src="assets/jasmine.jpg" alt="Jasmine Yuen" onerror="this.remove()">
         <div class="welcome__meta">
-          <div><span class="c-b" style="color:var(--fg)">Jasmine Yuen</span> · software engineer · cs @ georgia tech '28</div>
+          <div><span class="c-b" style="color:var(--fg)">Jasmine Yuen</span> · software engineer · cs @ georgia tech '27</div>
           <div>ex-<span class="c-acc">ServiceNow</span>, <span class="c-acc">Microsoft</span>, <span class="c-acc">Ford</span> · co-director @ HackGT</div>
           <div><span class="c-dim">/help for help · cwd: ~</span></div>
         </div>
@@ -655,7 +655,7 @@ ${skills.join(" · ")}`;
 
     resume() { COMMANDS.cat(["~/resume.md"]); },
     contact() { COMMANDS.cat(["~/contact.md"]); },
-    whoami() { ok(`jasmine yuen <span class="c-dim">— software engineer · cs @ georgia tech '28 · atlanta, ga</span>`); },
+    whoami() { ok(`jasmine yuen <span class="c-dim">— software engineer · cs @ georgia tech '27 · atlanta, ga</span>`); },
     echo(args) { ok(esc(args.join(" "))); },
     clear() { out.innerHTML = ""; focus = null; },
     history() { ok(history.map((h, i) => `<span class="c-dim">${String(i + 1).padStart(4)}</span>  <span class="cmd-link" data-cmd="${esc(h)}">${esc(h)}</span>`).join("\n") || "<span class='c-dim'>(empty)</span>"); },
@@ -704,7 +704,7 @@ ${skills.join(" · ")}`;
     { strong: ["blender"], weak: ["art", "artwork*", "sketch*", "draw", "drawing*", "paint*", "3d"], path: "play/art/README.md", then: "open ~/play/art" },
     { weak: ["hobby", "hobbies", "fun", "free time", "spare time", "hik*", "boulder*", "climb*", "music", "read", "reading", "travel*", "weekend*"], path: "play/more.md" },
     { strong: ["resume", "cv"], path: "resume.md" },
-    { strong: ["georgia tech", "gatech", "gt", "gpa"], weak: ["school", "college", "universit*", "degree", "major", "minor", "class*", "course*", "educat*", "study", "studying", "graduat*"], path: "education/georgia-tech.md" },
+    { strong: ["georgia tech", "gatech", "gt", "gpa"], weak: ["school", "college", "universit*", "degree", "major", "minor", "fintech", "financ*", "class*", "course*", "educat*", "study", "studying", "graduat*"], path: "education/georgia-tech.md" },
     { strong: ["tech stack", "skillset"], weak: ["skill*", "language*", "stack", "tech", "technolog*", "know", "tool*", "framework*", "program*", "coding"], path: "skills.md" },
     { strong: ["contact"], weak: ["email", "reach", "hire", "hiring", "linkedin", "github", "talk", "connect", "message"], path: "contact.md" },
     { weak: ["project*", "built", "build*", "side project*", "portfolio", "made"], dir: "projects" },
@@ -1088,7 +1088,7 @@ type <span class="c-acc">help</span> to see what's in here.`);
      ---------------------------------------------------------- */
   const GREETINGS = [
     "welcome, i'm jasmine.",
-    "cs @ georgia tech '28",
+    "cs @ georgia tech '27",
     "incoming swe @ servicenow",
     "security · systems · ui",
     "i build keyboards, too.",
@@ -1174,7 +1174,7 @@ type <span class="c-acc">help</span> to see what's in here.`);
     { id: "contact", label: "contact.md", art: svgDoc("MD"), cmd: "contact" },
     // companies, staggered down the left side
     ...experience.map((e) => ({
-      id: "co-" + e.file.replace(".md", ""), side: "left", label: e.co,
+      id: "co-" + e.file.replace(".md", ""), side: "left", big: true, label: e.co,
       art: `<span class="dicon__app"><img src="${e.logo}" alt="" draggable="false" onerror="this.replaceWith('${e.co.slice(0, 2)}')"></span>`,
       cmd: "cat ~/experience/" + e.file,
       after: () => {
@@ -1239,7 +1239,10 @@ type <span class="c-acc">help</span> to see what's in here.`);
       const rows = Math.max(1, Math.floor((b.h - b.top - 110) / ICON_H));
       const lefts = ICONS.filter((ic) => ic.side === "left").length;
       const leftTop = b.top + 150;
-      const step = Math.max(70, Math.min(100, (b.h - leftTop - 100) / lefts));
+      // spread them down to just above the "# psst" hint, measured so labels never run into it
+      const lastH = Math.max(...[...box.querySelectorAll(".dicon--big")].map((n) => n.offsetHeight), 0);
+      const floor = Math.min(b.h, $("psst").getBoundingClientRect().top) - 10;
+      const step = Math.max(72, Math.min(124, (floor - leftTop - lastH) / Math.max(1, lefts - 1)));
       let ri = 0, li = 0;
       ICONS.forEach((ic) => {
         const node = box.querySelector(`[data-id="${ic.id}"]`);
@@ -1248,22 +1251,22 @@ type <span class="c-acc">help</span> to see what's in here.`);
         let x, y;
         if (ic.side === "left") {
           const i = li++;
-          x = s ? s.lx : 28 + (i % 2 ? 76 : 0);
+          x = s ? s.lx : 28 + (i % 2 ? 96 : 0);
           y = s ? s.y : leftTop + step * i;
         } else {
           const i = ri++;
           x = b.w - (s ? s.rx : RIGHT_RAIL - 88 + ICON_W * (Math.floor(i / rows) + 1));
           y = s ? s.y : b.top + 14 + ICON_H * (i % rows);
         }
-        node.style.left = Math.min(Math.max(x, 0), b.w - ICON_W) + "px";
-        node.style.top = Math.min(Math.max(y, b.top), b.h - ICON_H) + "px";
+        node.style.left = Math.min(Math.max(x, 0), b.w - node.offsetWidth) + "px";
+        node.style.top = Math.min(Math.max(y, b.top), b.h - node.offsetHeight) + "px";
       });
     };
 
     ICONS.forEach((ic) => {
       const node = document.createElement("button");
       node.type = "button";
-      node.className = "dicon";
+      node.className = ic.big ? "dicon dicon--big" : "dicon";
       node.dataset.id = ic.id;
       node.setAttribute("aria-label", "Open " + ic.label);
       node.innerHTML = `<span class="dicon__art">${ic.art}</span><span class="dicon__label">${esc(ic.label)}</span>`;
