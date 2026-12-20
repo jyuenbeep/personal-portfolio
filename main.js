@@ -687,38 +687,107 @@ ${skills.join(" · ")}`;
   }
 
   /* ---------- "ask" — natural language over the filesystem ---------- */
-  // keywords → where the answer lives. Checked in order; first strong match wins.
+  // keywords → where the answer lives. Keys match whole words; a trailing * matches any ending
+  // ("intern*" → internship). `strong` keys always count; `weak` ones are common words that only
+  // count when the question is about me ("you", "your", "jasmine"…) or is just a word or two.
+  // Checked in order; the first strong match wins, then the first weak one.
   const TOPICS = [
-    { keys: ["servicenow", "now assist", "fluent"], path: "experience/servicenow.md" },
-    { keys: ["microsoft", "copilot", "product fellow"], path: "experience/microsoft.md" },
-    { keys: ["ford", "gcp", "cost calculator"], path: "experience/ford.md" },
-    { keys: ["hackgt", "hackathon", "mlh"], path: "experience/hackgt.md" },
-    { keys: ["hytech", "racing", "formula", "fsae"], path: "experience/hytech-racing.md" },
-    { keys: ["schematic", "schema", "api diff"], path: "projects/schematic.md" },
-    { keys: ["securehub", "security app", "awareness"], path: "projects/securehub.md" },
-    { keys: ["wandersync", "android", "travel", "itinerary"], path: "projects/wandersync.md" },
-    { keys: ["keyboard", "switch", "keycap", "mechanical"], path: "play/keyboards/README.md", then: "open ~/play/keyboards" },
-    { keys: ["art", "sketch", "draw", "blender", "3d"], path: "play/art/README.md", then: "open ~/play/art" },
-    { keys: ["hobb", "fun", "free time", "hike", "hiking", "boulder", "music", "read", "travel"], path: "play/more.md" },
-    { keys: ["resume", "cv", "everything", "summary"], path: "resume.md" },
-    { keys: ["school", "college", "university", "georgia tech", "gt ", "gpa", "degree", "major", "class", "course", "educat", "study", "graduat"], path: "education/georgia-tech.md" },
-    { keys: ["skill", "language", "stack", "tech", "know", "tools"], path: "skills.md" },
-    { keys: ["contact", "email", "reach", "hire", "linkedin", "github", "talk", "connect"], path: "contact.md" },
-    { keys: ["project", "built", "build", "side project", "portfolio"], dir: "projects" },
-    { keys: ["work", "intern", "job", "experience", "employ", "company", "companies"], dir: "experience" },
-    { keys: ["who", "about", "yourself", "you", "jasmine", "introduce"], path: "about.md" },
+    { strong: ["servicenow", "service now", "now assist", "fluent"], path: "experience/servicenow.md" },
+    { strong: ["microsoft", "copilot", "product fellow*"], path: "experience/microsoft.md" },
+    { strong: ["ford", "gcp", "google cloud", "cost calculator"], path: "experience/ford.md" },
+    { strong: ["hackgt", "hackathon*", "mlh"], path: "experience/hackgt.md" },
+    { strong: ["hytech", "formula sae", "fsae"], weak: ["racing"], path: "experience/hytech-racing.md" },
+    { strong: ["schematic", "api diff*"], path: "projects/schematic.md" },
+    { strong: ["securehub", "secure hub", "security app"], path: "projects/securehub.md" },
+    { strong: ["wandersync", "itinerary"], weak: ["android"], path: "projects/wandersync.md" },
+    { strong: ["mechanical keyboard*", "keycap*"], weak: ["keyboard*", "switches"], path: "play/keyboards/README.md", then: "open ~/play/keyboards" },
+    { strong: ["blender"], weak: ["art", "artwork*", "sketch*", "draw", "drawing*", "paint*", "3d"], path: "play/art/README.md", then: "open ~/play/art" },
+    { weak: ["hobby", "hobbies", "fun", "free time", "spare time", "hik*", "boulder*", "climb*", "music", "read", "reading", "travel*", "weekend*"], path: "play/more.md" },
+    { strong: ["resume", "cv"], path: "resume.md" },
+    { strong: ["georgia tech", "gatech", "gt", "gpa"], weak: ["school", "college", "universit*", "degree", "major", "minor", "class*", "course*", "educat*", "study", "studying", "graduat*"], path: "education/georgia-tech.md" },
+    { strong: ["tech stack", "skillset"], weak: ["skill*", "language*", "stack", "tech", "technolog*", "know", "tool*", "framework*", "program*", "coding"], path: "skills.md" },
+    { strong: ["contact"], weak: ["email", "reach", "hire", "hiring", "linkedin", "github", "talk", "connect", "message"], path: "contact.md" },
+    { weak: ["project*", "built", "build*", "side project*", "portfolio", "made"], dir: "projects" },
+    { weak: ["work*", "intern*", "job*", "experience*", "employ*", "compan*", "career"], dir: "experience" },
+    { strong: ["jasmine", "yourself"], weak: ["who are you", "about you", "introduce*", "background"], path: "about.md" },
   ];
 
   const VERBS = ["Pondering", "Rummaging", "Grepping", "Sifting", "Recalling", "Noodling", "Clauding", "Reticulating"];
 
-  function ask(q) {
-    const lq = " " + q.toLowerCase() + " ";
-    const topic = TOPICS.find((t) => t.keys.some((k) => lq.includes(k)));
+  // lowercase words separated by single spaces, padded so " key " checks whole words
+  const norm = (q) => " " + q.toLowerCase().replace(/[’']s\b/g, "").replace(/[^a-z0-9+#]+/g, " ").trim() + " ";
+  const hasKey = (nq, k) => k.endsWith("*") ? nq.includes(" " + k.slice(0, -1)) : nq.includes(" " + k + " ");
+  const ABOUT_ME = /\b(you|your|yours|yourself|u|ur|jasmine|jas|she|her|hers)\b/;
+  const ABOUT_ME_STRICT = /\b(your|yours|yourself|ur|jasmine|jas|she|her|hers)\b/; // "you" alone is often just "can you tell me…"
+  // follow-ups that stay on the focused company even without saying "you"
+  const FOLLOW_UP = /\b(there|it|that|they|impact|role|team|tech|stack|tools?|languages?|when|how long|dates?)\b/;
+
+  // whole-word full-text search over every file, best first
+  function textMatches(q) {
+    const words = norm(q).trim().split(" ").filter((w) => w.length > 1 && !STOP.has(w));
+    const scored = [];
+    if (!words.length) return scored;
+    walk(FS, [], (path, n) => {
+      if (n.type !== "file") return;
+      const t = norm(plain(n.content) + " " + path.join(" "));
+      const s = words.reduce((acc, w) => acc + (t.split(" " + w + " ").length - 1), 0);
+      if (s) scored.push({ path, s });
+    });
+    return scored.sort((a, b) => b.s - a.s);
+  }
+
+  function googleIt(q) {
+    const url = "https://www.google.com/search?q=" + encodeURIComponent(q);
+    // no "noopener" feature here: with it, window.open always returns null and we couldn't
+    // tell a blocked popup apart; cut the opener link by hand instead
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    const link = `<a href="${esc(url)}" target="_blank" rel="noopener">Google “${esc(q)}” ↗</a>`;
+    resp(tab === null
+      ? `That's outside what's in here, and your browser blocked the new tab. Try ${link}.`
+      : `That's outside what's in here, so I opened ${link} in a new tab.<span class="sub c-dim">Ask me about my work, projects, school, or hobbies.</span>`, "ai");
+  }
+
+  function smallTalk(nq) {
+    const chips = ["who are you?", "where have you interned?", "what are you building?"]
+      .map((x) => `<span class="chip" data-cmd="${x}">${x}</span>`).join(" ");
+    if (/^ (hi|hey|hello|hiya|howdy|yo|sup|hola|good (morning|afternoon|evening)) /.test(nq))
+      return `Hi! I'm Jasmine's terminal. Ask me anything about her.<span class="sub">${chips}</span>`;
+    if (/^ (thanks|thank you|thx|ty|cool|nice|awesome|great) /.test(nq))
+      return `Anytime! <span class="cmd-link" data-cmd="contact">Reach out</span> if you want to talk for real.`;
+    if (/ how are you /.test(nq)) return `Doing great, thanks for asking. Want the tour?<span class="sub">${chips}</span>`;
+    if (/ what can (you do|i ask) /.test(nq)) return `Ask about my experience, projects, school, skills, or hobbies, or type <span class="cmd-link" data-cmd="help">help</span> for commands.<span class="sub">${chips}</span>`;
+    return null;
+  }
+
+  // decide how to answer before showing anything, so an unrelated question can
+  // open its Google tab while the click / Enter still counts as a user gesture
+  function classify(q) {
+    const nq = norm(q);
+    const chat = smallTalk(nq);
+    if (chat) return { kind: "chat", html: chat };
+    const aboutMe = ABOUT_ME.test(nq);
+    const short = nq.trim().split(" ").length <= 2; // a bare word or two, like "react" or "skills"
+    const topic = TOPICS.find((t) => (t.strong || []).some((k) => hasKey(nq, k)))
+      || ((aboutMe || short) && TOPICS.find((t) => (t.weak || []).some((k) => hasKey(nq, k))));
     // naming a company focuses the conversation on it; broad questions ("what project?")
     // then stay about that company instead of jumping to the general list
     const co = topic && topic.path && experience.find((e) => "experience/" + e.file === topic.path);
-    if (co) focus = co;
-    const aboutFocus = co || (focus && (!topic || isGeneric(topic, lq)));
+    if (co) return { kind: "company", co };
+    if (focus && (aboutMe || FOLLOW_UP.test(nq)) && (!topic || isGeneric(topic, nq))) return { kind: "company", co: focus };
+    if (topic) return { kind: "topic", topic };
+    // nothing on topic: a question about me, or a bare word like "react", can still hit the text
+    const hits = aboutMe || short ? textMatches(q) : [];
+    if (hits.length) return { kind: "matches", hits };
+    // clearly about me ("your favorite color?") but not in the files: don't send it off to Google
+    if (ABOUT_ME_STRICT.test(nq)) return { kind: "chat", html: `That's not in my notes yet. Ask me in person, <span class="cmd-link" data-cmd="contact">reach out</span>!` };
+    return { kind: "google" };
+  }
+
+  function ask(q) {
+    const plan = classify(q);
+    if (plan.kind === "google") { focus = null; return googleIt(q); }
+    if (plan.kind === "company") focus = plan.co;
     busy = true; promptEl.classList.add("is-busy");
     const id = "spin" + Date.now();
     const verb = VERBS[Math.floor(Math.random() * VERBS.length)];
@@ -730,31 +799,15 @@ ${skills.join(" · ")}`;
     setTimeout(() => {
       clearInterval(iv); el.remove();
       busy = false; promptEl.classList.remove("is-busy");
-      if (aboutFocus) answerCompany(q, focus); else answer(q, topic);
+      if (plan.kind === "chat") resp(plan.html, "ai");
+      else if (plan.kind === "company") answerCompany(q, plan.co);
+      else if (plan.kind === "matches") resp(`Closest matches for that:` + plan.hits.slice(0, 4).map((h) => `<span class="sub">${entryHTML(h.path.join("/"), nodeAt(h.path), [])}</span>`).join(""), "ai");
+      else answer(q, plan.topic);
       input.focus();
     }, 650 + Math.random() * 500);
   }
 
   function answer(q, topic) {
-    if (!topic) {
-      // fall back to full-text search on the meaningful words
-      const words = q.toLowerCase().replace(/[^a-z0-9+#. ]/g, " ").split(/\s+/)
-        .filter((w) => w.length > 2 && !STOP.has(w));
-      const scored = [];
-      walk(FS, [], (path, n) => {
-        if (n.type !== "file") return;
-        const t = plain(n.content).toLowerCase();
-        const s = words.reduce((acc, w) => acc + (t.split(w).length - 1), 0);
-        if (s) scored.push({ path, s });
-      });
-      scored.sort((a, b) => b.s - a.s);
-      if (!scored.length) {
-        return resp(`I don't have anything on that in here. Here's what I can tell you about:
-${["about.md", "experience", "projects", "education", "play", "contact.md"].map((p) => `<span class="sub">${entryHTML(p, nodeAt([p]), [])}</span>`).join("")}`, "ai");
-      }
-      return resp(`Closest matches for that:` + scored.slice(0, 4).map((h) => `<span class="sub">${entryHTML(h.path.join("/"), nodeAt(h.path), [])}</span>`).join(""), "ai");
-    }
-
     if (topic.dir) {
       const d = nodeAt([topic.dir]);
       const items = Object.keys(d.children).map((k) => {
@@ -799,7 +852,8 @@ ${["about.md", "experience", "projects", "education", "play", "contact.md"].map(
     resp(html + sub(`<span class="c-dim">more about ${esc(e.co)}:</span> ${follow}`), "ai");
   }
 
-  const STOP = new Set("the and for are you your what where when how did does have has with that this was were who about can tell more any some from into out our its it's like just i'm i've".split(" "));
+  const STOP = new Set(("the and for are you your what where when how did does have has with that this was were who about can tell " +
+    "more any some from into out our its it like just im ive is a an of to in on me my do so be at or i u ur please whats").split(" "));
 
   function lightbox(src) {
     const lb = document.createElement("div");
@@ -1079,7 +1133,7 @@ type <span class="c-acc">help</span> to see what's in here.`);
     tools: [["React", "react"], ["Node.js", "nodejs"], ["Flask", "flask"], ["Docker", "docker"], ["Git", "git"],
       ["GCP", "googlecloud"], ["Ubuntu", "ubuntu"], ["Linux", "linux"], ["Blender", "blender"], ["JUnit", "junit"]],
   };
-  const STACK_PILE = ["python", "typescript", "ubuntu"]; // logos fanned on the dock icon
+  const STACK_PILE = ["python", "typescript", "react", "ubuntu"]; // 2×2 preview on the dock icon
 
   function initStack() {
     const logo = (f) => `<img src="assets/stack/${f}.svg" alt="" draggable="false">`;

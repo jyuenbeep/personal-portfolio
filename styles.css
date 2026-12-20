@@ -429,15 +429,15 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 2px;
 .dock__dot { position: absolute; bottom: -4px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255,255,255,.85); }
 .dock__dot[hidden] { display: none; }
 
-/* tech stack: dock icon is a little fanned pile of logos */
-.ic--stack { position: relative; background: linear-gradient(#45454a, #232326); }
-.ic--stack img {
-  position: absolute; top: 14px; width: 24px; height: 24px; padding: 3px; box-sizing: border-box;
-  background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+/* tech stack: dock icon previews four logos in a grid, like a folder in Launchpad */
+.ic--stack {
+  display: grid; grid-template-columns: repeat(2, 18px); gap: 4px; place-content: center;
+  background: linear-gradient(#4a4a50, #26262a);
 }
-.ic--stack img:nth-child(1) { left: 5px; transform: rotate(-14deg); }
-.ic--stack img:nth-child(2) { left: 14px; top: 9px; z-index: 1; }
-.ic--stack img:nth-child(3) { left: 23px; transform: rotate(14deg); }
+.ic--stack img {
+  width: 18px; height: 18px; padding: 2px; box-sizing: border-box;
+  background: #fff; border-radius: 5px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
 
 .stack {
   position: fixed; z-index: 45; width: 336px; padding: 12px 14px 8px;
