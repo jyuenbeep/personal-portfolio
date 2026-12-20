@@ -119,7 +119,7 @@ Open to summer 2027 internships and interesting problems. Email is the best way 
 ${skills.map((s) => "`" + s + "`").join("  ")}`,
 
     education: `# Georgia Institute of Technology
-<span class="tagline">B.S. Computer Science · Aug 2024 — May 2028 · GPA 3.67</span>
+<span class="tagline">B.S. Computer Science · Aug 2024 — May 2027 · GPA 3.67</span>
 
 Concentrations in **Cybersecurity** and **System Architecture**.
 
@@ -187,7 +187,7 @@ ${projects.map((p) => `### ${p.name}\n<span class="tagline">${p.stack}</span>\n-
 
 ## education
 ### Georgia Institute of Technology
-<span class="tagline">B.S. Computer Science · May 2028 · GPA 3.67</span>
+<span class="tagline">B.S. Computer Science · May 2027 · GPA 3.67</span>
 
 ## skills
 ${skills.join(" · ")}`;
