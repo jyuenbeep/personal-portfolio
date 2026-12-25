@@ -1,126 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasmine Yuen</title>
-  <link rel="icon" type="image/png" href="assets/icon.png?v=1" />
-  <link rel="apple-touch-icon" href="assets/icon.png?v=1" />
-  <meta name="description" content="Jasmine Yuen — CS student at Georgia Tech and software engineer. Internships at ServiceNow, Ford, and Microsoft." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasmine Yuen</title>
+<meta name="description" content="Jasmine Yuen is a software engineer from New York studying computer science at Georgia Tech. Work at ServiceNow, Ford and Microsoft, plus projects, art, reading and music.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jasmine Yuen">
+<meta property="og:description" content="Software engineer from New York, studying computer science at Georgia Tech.">
+<meta property="og:image" content="https://jyuenbeep.github.io/personal-portfolio/images/og.jpg">
+<meta property="og:url" content="https://jyuenbeep.github.io/personal-portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B24FB">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+<script src="content.js?v=1" defer></script>
+<script src="script.js?v=1" defer></script>
 </head>
 <body>
-  <!-- DESKTOP — wallpaper is set in main.js (WALLPAPER) -->
-  <div class="desktop" id="desktop">
-    <div class="wallpaper" id="wallpaper"></div>
+<div class="page">
 
-    <!-- typed-out greeting on the wallpaper (lines live in main.js: GREETINGS) -->
-    <div class="greet" aria-hidden="true"><span class="greet__caret-l">❯</span> <span id="greet-text"></span><span class="greet__caret"></span></div>
+<header class="top">
+<h1 class="name">Jasmine <span class="name__last"><img src="images/scrap-name.svg" alt="" class="name__scrap">Yuen</span></h1>
+<div class="top__row">
+<div class="intro">
+<p class="intro__text" data-text="intro"></p>
+<div class="intro__links">
+<button type="button" class="btn-blue" data-do="openResume">Open resume</button>
+<a data-link="linkedin" class="tap">LinkedIn</a>
+<a data-link="github" class="tap">GitHub</a>
+</div>
+<div class="path"><h2 class="path__title">Education</h2><ol class="path__list" id="education-row"></ol></div>
+<div class="path"><h2 class="path__title">Work</h2><ol class="path__list" id="work-row"></ol></div>
+</div>
+<button type="button" class="hero" data-do="openResume" aria-label="Open my resume"><img src="images/scrap-pale.svg" alt="" class="hero__scrap"><img src="images/resume-stack.svg" alt="" class="hero__stack"><span class="cursor"><svg aria-hidden="true" viewBox="0 0 14 19" width="84" height="114" shape-rendering="crispEdges" class="cursor__arrow"><path fill="#FFFFFF" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 10h1v1h-1zM0 11h1v1h-1zM0 12h1v1h-1zM0 13h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 15h1v1h-1zM1 16h1v1h-1zM2 0h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM2 15h1v1h-1zM2 16h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM3 14h1v1h-1zM3 15h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM4 14h1v1h-1zM4 15h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM5 16h1v1h-1zM5 17h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1zM7 16h1v1h-1zM7 17h1v1h-1zM7 18h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM8 18h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM9 14h1v1h-1zM9 15h1v1h-1zM9 16h1v1h-1zM9 17h1v1h-1zM9 18h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM10 14h1v1h-1zM10 15h1v1h-1zM10 16h1v1h-1zM10 17h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM11 11h1v1h-1zM11 12h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1z"/><path fill="#000000" d="M1 1h1v1h-1zM1 2h1v1h-1zM1 3h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 15h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 13h1v1h-1zM5 14h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1zM7 16h1v1h-1zM7 17h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM9 15h1v1h-1zM9 16h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1z"/></svg><span class="cursor__label">Open my resume</span></span></button>
+<div class="badge">
+<div class="strap" aria-hidden="true"></div>
+<div class="badge__card">
+<div class="badge__hole" aria-hidden="true"></div>
+<div class="ink" id="badge-photo"></div>
+<p class="badge__title" id="badge-title"></p>
+<dl class="badge__facts" id="badge-facts"></dl>
+<div class="badge__sticker" id="badge-sticker"></div>
+</div>
+</div>
+</div>
+</header>
 
-    <!-- faint hint etched into the wallpaper; brightens on hover, click runs it -->
-    <button class="psst" id="psst" type="button" data-cmd="cat ~/secret.md"><span class="psst__hash">#</span> psst — <code>cat ~/secret.md</code></button>
+<main>
+<div class="grid-blue">
+<nav aria-label="Main" class="desk">
+<a href="#work" class="obj" style="--h: 167px; --r: -3deg; --mb: 18px"><img src="images/laptop.svg" alt=""><span>Work</span></a>
+<a href="#projects" class="obj obj--up" style="--h: 114px; --r: 5deg; --mb: 24px"><img src="images/braces.svg" alt=""><span>Projects</span></a>
+<a href="#art" class="obj" style="--h: 182px; --r: 2deg; --mb: 16px"><img src="images/brushes.svg" alt=""><span>Art</span></a>
+<a href="#reading" class="obj obj--up" data-needs="books" style="--h: 138px; --r: -2deg; --mb: 20px"><img src="images/book-stack.svg" alt=""><span>Reading</span></a>
+<a href="#music" class="obj" data-needs="tracks" style="--h: 148px; --r: 0deg; --mb: 18px"><img src="images/record.svg" alt=""><span>Music</span></a>
+<a href="#contact" class="obj obj--up" style="--h: 117px; --r: 4deg; --mb: 24px"><img src="images/envelope.svg" alt=""><span>Contact</span></a>
+</nav>
 
-    <!-- art board widget — pinned to the desktop, windows float over it (pins live in main.js: ARTWORK) -->
-    <aside class="widget" id="art-widget" aria-label="Artwork">
-      <header class="widget__head">
-        <span class="widget__pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M15 3l6 6-2.2.6-3.4 3.4.5 4.6-1.8 1.8-4.2-4.2L4 21l-1-1 5.8-5.9-4.2-4.2L6.4 8.1l4.6.5 3.4-3.4z"/></svg>
-        </span>
-        <b>art board</b>
-        <span class="widget__count" id="art-count"></span>
-      </header>
-      <div class="widget__scroll" id="art-grid"></div>
-    </aside>
+<section id="work" class="wrap work">
+<h2 class="title-xl">Work</h2>
 
-    <!-- desktop icons (built in main.js: ICONS) -->
-    <div class="icons" id="icons"></div>
+<article class="sheet sheet--sn" id="job-servicenow" tabindex="-1">
+<img src="images/clipping-white.svg" alt="" class="sheet__bg" style="--r: -0.35deg" loading="lazy"><img src="images/tape.svg" alt="" class="tape" style="left: 44%; top: -18px; --r: -3deg" loading="lazy">
+<div class="mast mast--big"><h3>ServiceNow</h3></div>
+<div class="dateline"><span>Software engineering intern</span><span>Summer 2026</span></div>
+<h4 class="headline headline--big">Type a prompt, get a working mobile screen</h4>
+<div class="cols cols--3">
+<div>
+<p class="byline">By Jasmine Yuen</p>
+<p class="copy copy--lg"><span class="drop">I</span>built an AI layer on top of ServiceNow’s mobile back&shy;end. It con&shy;verts between Fluent objects and meta&shy;data, resolves the live schema across a table-inheritance chain, and gen&shy;er&shy;ates the screen from an LLM prompt.</p>
+<p class="copy copy--lg">The layer cut author&shy;ing time by 50%+, and it is now on track to be pro&shy;duc&shy;tized.</p>
+</div>
+<div class="col">
+<img src="images/servicenow-illustration.svg" alt="A typed prompt, build me a screen, turning into a phone screen, drawn in ones and zeros" class="illus" loading="lazy">
+<div class="cols">
+<div>
+<h5 class="sub">Agents that check their own work</h5>
+<p class="copy">I engi&shy;neered server-side scripts that expose live schema as LLM tools in the Now Assist Skill Kit. On top of them I built a pipe&shy;line of custom sub&shy;agents.</p>
+</div>
+<div class="col">
+<p class="copy">They gen&shy;er&shy;ate, deploy and verify all 9 config records behind every screen, and 80+ tests harden the whole pipe&shy;line.</p>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="stat stat--big"><p><span class="stat__num">50%+</span>less time to author a screen</p></div>
+<h5 class="sub">A fix, end to end</h5>
+<p class="copy">I traced plat&shy;form source across 3 design options to repair state&shy;less input forms. The server can now filter ref&shy;er&shy;ence lists through ref&shy;er&shy;ence qual&shy;i&shy;fiers and list-fetch APIs.</p>
+</div>
+</div>
+</article>
 
-    <!-- MENU BAR -->
-    <header class="menubar">
-      <div class="menubar__left">
-        <button class="menubar__apple" id="apple-btn" type="button" aria-label="Menu">
-          <svg viewBox="0 0 17 20" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg>
-        </button>
-        <b class="menubar__app">Terminal</b>
-        <span class="menubar__item">Shell</span>
-        <span class="menubar__item">Edit</span>
-        <span class="menubar__item">View</span>
-        <span class="menubar__item">Window</span>
-        <span class="menubar__item">Help</span>
-      </div>
-      <div class="menubar__right">
-        <span class="menubar__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4.6-3.1 1.4 1.4a4.5 4.5 0 0 1 6.4 0l1.4-1.4a6.5 6.5 0 0 0-9.2 0zM4.6 12.6 6 14a8.5 8.5 0 0 1 12 0l1.4-1.4a10.5 10.5 0 0 0-14.8 0zM1.8 9.8l1.4 1.4a12.5 12.5 0 0 1 17.6 0l1.4-1.4a14.5 14.5 0 0 0-20.4 0z"/></svg>
-        </span>
-        <span class="menubar__icon menubar__battery" aria-hidden="true"><i></i></span>
-        <span class="menubar__clock" id="clock"></span>
-      </div>
-      <div class="menu" id="apple-menu" hidden>
-        <button type="button" data-action="about">About This Site</button>
-        <hr />
-        <button type="button" data-action="reopen">Open Terminal</button>
-      </div>
-    </header>
+<div class="sheet-row">
+<article class="sheet sheet--ford" id="job-ford" tabindex="-1">
+<img src="images/clipping-pale.svg" alt="" class="sheet__bg" style="--r: 0.8deg" loading="lazy">
+<div class="mast"><h3>Ford</h3></div>
+<div class="dateline"><span>Software engineering intern</span><span>May to Aug 2025</span></div>
+<h4 class="headline">What will this project cost in the cloud?</h4>
+<div class="cols">
+<div>
+<p class="byline">By Jasmine Yuen</p>
+<p class="copy"><span class="drop">I</span>built a pro&shy;duc&shy;tion cost cal&shy;cu&shy;la&shy;tor into Ford Cloud Platform with React, Type&shy;Script, APIs and 10+ cloud ser&shy;vices. Teams get accu&shy;rate esti&shy;mates for their projects, and resource allo&shy;ca&shy;tion improved by 75%.</p>
+</div>
+<div class="col">
+<div class="stat"><p><span class="stat__num">$2M</span>saved a year by the escalation engine</p></div>
+<p class="copy">I main&shy;tained this cloud-based anom&shy;aly engine, which runs on GCP, Ford APIs and large data&shy;bases.</p>
+</div>
+</div>
+<div class="sheet__foot">
+<h5 class="sub">One blocker cleared, 83% of the team moved</h5>
+<p class="copy">In the middle of a crit&shy;i&shy;cal cloud migra&shy;tion, I debugged the local setup for Red Hat Developer Hub. That let 83% of the team make the move.</p>
+</div>
+</article>
+<article class="sheet sheet--ms stagger" id="job-microsoft" tabindex="-1">
+<img src="images/clipping-grey.svg" alt="" class="sheet__bg" style="--r: -0.9deg" loading="lazy"><img src="images/tape.svg" alt="" class="tape" style="right: 60px; top: -22px; --r: 6deg" loading="lazy">
+<div class="mast mast--black"><h3>Microsoft</h3></div>
+<div class="dateline"><span>Product fellow</span><span>Sept 2025 to Jan 2026</span></div>
+<h4 class="headline">An AI agent joins the incident team</h4>
+<div class="cols">
+<div>
+<p class="byline">By Jasmine Yuen</p>
+<p class="copy"><span class="drop">O</span>ur team of 9 fel&shy;lows worked with a Microsoft engi&shy;neer to design and develop a Copilot-based agen&shy;tic tool that stream&shy;lines inci&shy;dent han&shy;dling. We took it from first idea through doc&shy;u&shy;men&shy;ta&shy;tion to devel&shy;op&shy;ment.</p>
+</div>
+<div class="col">
+<div class="stat"><p><span class="stat__num">30%</span>less time to handle a support ticket</p></div>
+<p class="copy">The system ana&shy;lyzes esca&shy;la&shy;tion data, routes cases and stream&shy;lines sup&shy;port, saving $250,000 a year.</p>
+</div>
+</div>
+</article>
+</div>
 
-    <!-- TERMINAL WINDOW -->
-    <section class="win" id="win" aria-label="Terminal">
-      <div class="win__bar" id="win-bar">
-        <span class="win__lights">
-          <button class="light light--close" id="btn-close" type="button" aria-label="Close"></button>
-          <button class="light light--min" id="btn-min" type="button" aria-label="Minimize"></button>
-          <button class="light light--max" id="btn-max" type="button" aria-label="Zoom"></button>
-        </span>
-        <span class="win__title" id="win-title">jasmine — claude — ~</span>
-      </div>
-      <div class="term" id="term">
-        <div class="term__out" id="out" aria-live="polite"></div>
-        <div class="prompt" id="prompt">
-          <span class="prompt__caret" id="prompt-caret">&gt;</span>
-          <input class="prompt__input" id="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" placeholder='Try "ls", "cat about.md", or ask "where have you interned?"' />
-        </div>
-        <div class="term__hint" id="hint"><span>? for shortcuts</span><span id="hint-cwd">~</span></div>
-      </div>
-      <!-- resize handles -->
-      <i class="rz rz--n" data-dir="n"></i><i class="rz rz--s" data-dir="s"></i>
-      <i class="rz rz--e" data-dir="e"></i><i class="rz rz--w" data-dir="w"></i>
-      <i class="rz rz--ne" data-dir="ne"></i><i class="rz rz--nw" data-dir="nw"></i>
-      <i class="rz rz--se" data-dir="se"></i><i class="rz rz--sw" data-dir="sw"></i>
-    </section>
+<div class="sheet-row sheet-row--last">
+<div class="sheet sheet--extra">
+<img src="images/clipping-white.svg" alt="" class="sheet__bg" style="--r: -0.8deg" loading="lazy"><img src="images/tape.svg" alt="" class="tape" style="left: -34px; top: -14px; --r: -36deg" loading="lazy">
+<div class="cols">
+<article>
+<h3 class="mini__name">HackGT</h3>
+<p class="mini__role">Co-director, Nov 2024 to present</p>
+<h4 class="mini__head">How to host 1,000+ hackers</h4>
+<p class="copy">I direct a top MLH hackathon backed by $100K+ in spon&shy;sor&shy;ships from Prize&shy;Picks, Visa, Capital One, HRT and others. I also work with 10+ stu&shy;dent orga&shy;ni&shy;za&shy;tions on per&shy;for&shy;mances, work&shy;shops and demos.</p>
+</article>
+<article class="col">
+<h3 class="mini__name">Hytech Racing</h3>
+<p class="mini__role">Full stack web developer, Oct 2024 to Aug 2025</p>
+<h4 class="mini__head">Every past race car, in one place</h4>
+<p class="copy">Georgia Tech’s Formula SAE team uses this plat&shy;form to study past car designs and per&shy;for&shy;mance. I built its con&shy;tainer&shy;ized fron&shy;tend with React, Type&shy;Script, Mantine and Vite.</p>
+</article>
+</div>
+</div>
+<div class="skills" id="skills">
+<h3 class="skills__title">Skills</h3>
+</div>
+</div>
+</section>
 
-    <!-- DOCK -->
-    <nav class="dock" aria-label="Dock">
-      <button class="dock__app" type="button" data-action="reopen" data-label="Terminal" id="dock-term">
-        <span class="ic ic--term">&gt;_</span><i class="dock__dot"></i>
-      </button>
-      <a class="dock__app" href="https://github.com/jyuenbeep" target="_blank" rel="noopener" data-label="GitHub">
-        <span class="ic ic--gh"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span>
-      </a>
-      <a class="dock__app" href="https://www.linkedin.com/in/jasmineyiyuen/" target="_blank" rel="noopener" data-label="LinkedIn">
-        <span class="ic ic--li">in</span>
-      </a>
-      <a class="dock__app" href="mailto:jasminey023@gmail.com" data-label="Mail">
-        <span class="ic ic--mail"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11zm2 .9v.1l7 4.8 7-4.8v-.1H5zm14 2.5-7 4.7-7-4.7V17h14V9.9z"/></svg></span>
-      </a>
-      <span class="dock__sep" aria-hidden="true"></span>
-      <!-- tech stack: a macOS-style dock Stack that fans out a grid (list lives in main.js: STACK) -->
-      <button class="dock__app" type="button" id="dock-stack" data-label="Tech Stack" aria-label="Tech stack" aria-expanded="false" aria-controls="stack">
-        <span class="ic ic--stack" id="stack-pile"></span>
-      </button>
-    </nav>
+<section id="interests" class="interests" aria-labelledby="interests-title">
+<div class="wrap interests__wrap">
+<div class="interests__head">
+<h2 id="interests-title" class="title-interests">Interests</h2>
+<div class="interests__jumps">
+<button type="button" class="jump jump--tech" data-do="toTech">Technical</button>
+<button type="button" class="jump jump--fun" data-do="toFun">Non-technical</button>
+</div>
+</div>
+<div class="ring" id="ring">
+<div aria-live="polite" class="mid">
+<p id="front-name" class="mid__name"></p>
+<p id="front-line" class="mid__line"></p>
+</div>
+<svg aria-hidden="true" class="hand" viewBox="0 0 34 16" width="136" height="64" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 8h1v1h-1zM1 7h1v3h-1zM2 6h1v5h-1zM3 5h1v7h-1zM4 4h1v9h-1zM33 8h1v1h-1zM32 7h1v3h-1zM31 6h1v5h-1zM30 5h1v7h-1zM29 4h1v9h-1z"/><path fill="#FFFFFF" d="M16 1h1v1h-1zM17 1h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1z"/><path fill="#000000" d="M16 0h1v1h-1zM17 0h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM24 7h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM10 9h1v1h-1zM23 9h1v1h-1zM11 10h1v1h-1zM23 10h1v1h-1zM11 11h1v1h-1zM22 11h1v1h-1zM12 12h1v1h-1zM22 12h1v1h-1zM13 13h1v1h-1zM21 13h1v1h-1zM14 14h1v1h-1zM21 14h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1z"/></svg>
+</div>
+</div>
+</section>
+</div>
+</main>
 
-    <!-- popover for the tech stack dock icon -->
-    <div class="stack" id="stack" role="dialog" aria-label="Tech stack" hidden></div>
+<section id="projects" class="band band--white" data-bg="white">
+<img src="images/torn-edge-blue.svg" alt="" class="torn" loading="lazy">
+<div class="wrap band__wrap projects" id="project-list">
+<h2 class="title-xl">Projects</h2>
+</div>
+</section>
 
-    <!-- right-click menu on the desktop -->
-    <div class="menu menu--ctx" id="ctx-menu" hidden>
-      <button type="button" data-action="reopen">Open Terminal</button>
-    </div>
-  </div>
+<section id="art" class="band band--art" data-bg="art">
+<img src="images/torn-edge-pale.svg" alt="" class="torn" loading="lazy">
+<div class="wrap band__wrap art">
+<h2 aria-label="Art" class="cutout cutout--art" data-word="Art"></h2>
+<div class="pile" id="pile">
+<div class="back" aria-hidden="true"><img src="images/scrap-blue.svg" alt="" loading="lazy" style="left: 21%; top: 36%; width: 40%; height: 48%; --r: -5deg"><img src="images/scrap-black.svg" alt="" loading="lazy" style="left: 38%; top: -4%; width: 23%; height: 32%; --r: 7deg"><img src="images/scrap-pale.svg" alt="" loading="lazy" style="left: 68%; top: 30%; width: 34%; height: 50%; --r: 6deg"></div>
+</div>
+</div>
+</section>
 
-  <script src="animations.js?v=2"></script>
-  <script src="main.js?v=3"></script>
+<section id="reading" class="band band--white" data-bg="white" data-needs="books" hidden>
+<img src="images/torn-edge-art.svg" alt="" class="torn" loading="lazy">
+<div class="wrap band__wrap reading">
+<div class="reading__side">
+<div><h2 aria-label="Reading" class="cutout cutout--reading" data-word="Reading"></h2></div>
+<div aria-live="polite" class="book-card">
+<img src="images/clipping-pale.svg" alt="" class="book-card__bg" loading="lazy"><img src="images/tape.svg" alt="" class="tape" loading="lazy" style="left: 50%; top: -34px; margin-left: -52px; --r: -4deg">
+<p class="book-card__title"><a id="book-title"></a></p>
+<p class="book-card__author" id="book-author"></p>
+<p class="book-card__meta" id="book-meta"></p>
+</div>
+</div>
+<div class="reading__shelf">
+<div class="shelf-scroll"><div id="books" class="shelf"></div></div>
+</div>
+</div>
+</section>
+
+<section id="music" class="band band--black" data-bg="black" data-needs="tracks" hidden>
+<img src="images/torn-edge-pale.svg" alt="" class="torn" loading="lazy">
+<div class="wrap band__wrap music">
+<div class="music__list">
+<h2 aria-label="Music" class="cutout cutout--music" data-word="Music"></h2>
+<div id="tracks" class="tracks"></div>
+</div>
+<div class="music__disc"><img class="disc" id="disc" src="images/record.svg" alt="A vinyl record drawn in ones and zeros, cut out of paper" loading="lazy"></div>
+</div>
+</section>
+
+<footer id="contact" class="grid-blue contact">
+<div class="wrap contact__wrap">
+<div class="airmail">
+<div class="airmail__paper">
+<div class="airmail__top">
+<p class="airmail__from">Jasmine Yuen<br>New York, New York</p>
+<div class="airmail__stamp">
+<div class="airmail__stamp-tilt"><div class="stamp airmail__stamp-edge"><div class="airmail__stamp-face"><img src="images/laptop.svg" alt="" loading="lazy"></div></div></div>
+<img src="images/postmark.svg" alt="" class="airmail__postmark" loading="lazy">
+</div>
+</div>
+<div>
+<h2 class="airmail__to"><a data-link="email"></a></h2>
+<div class="airmail__links">
+<a data-link="linkedin" class="tap">LinkedIn</a>
+<a data-link="github" class="tap">GitHub</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+<div id="resume" hidden>
+<div role="dialog" aria-modal="true" aria-label="Resume" class="resume" data-do="resumeKey">
+<div class="resume__paper unfold">
+<div class="resume__bar"><button type="button" id="close-resume" class="resume__close" data-do="closeResume">Close</button></div>
+<h2 class="resume__name">Jasmine <span>Yuen</span></h2>
+<p class="resume__links"><a data-link="email"></a><a data-link="linkedin">LinkedIn</a><a data-link="github">GitHub</a></p>
+<div id="resume-body"></div>
+</div>
+</div>
+</div>
 </body>
 </html>

@@ -1,15 +1,4 @@
-# macOS
 .DS_Store
-._*
-
-# Windows
-Thumbs.db
-
-# Editor/IDE
-.vscode/
-.idea/
-*.swp
-*~
-
-# Logs
-*.log
+# Goodreads exports can hold private notes: never commit them
+*.csv
+node_modules/

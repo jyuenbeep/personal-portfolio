@@ -1,15 +1,54 @@
 # personal-portfolio
 
-My personal site: a macOS-style desktop with a single Claude-style terminal you can `ls`, `cd`, `cat` and ask questions in.
+My personal site. A static page (HTML, CSS, plain JavaScript, no build step) served by GitHub Pages, plus a daily GitHub Action that refreshes the bookshelf.
+
+Earlier versions are kept on the `v1`, `v2` and `v3` branches (`v3` is the macOS desktop with the terminal).
 
 ## Run locally
 
     python3 devserver.py   # http://localhost:5173
 
-## Editing
+## Where things are
 
-- **Content** lives in `main.js` under `2. CONTENT`: `experience`, `projects`, `skills`, the `md` blocks, and the `FS` tree (the filesystem visitors browse).
-- **Wallpaper**: replace `assets/wallpaper.jpg`, or point `WALLPAPER` at the top of `main.js` somewhere else.
-- **Answers to questions**: `TOPICS` in `main.js` maps keywords to files. `strong` keys always match; `weak` ones (common words like "work" or "school") only count when the question is about you or is a word or two. Short or about-you questions with no topic fall back to full-text search; anything unrelated opens a Google search in a new tab.
-- **Tech stack**: `STACK` in `main.js`, logos in `assets/stack/`.
-- **Secret shell**: `cat secret.md`, then `exit` drops you into a plain shell. Its ASCII animations live in `animations.js`. Add an entry to `window.ANIMATIONS` and it shows up in `help` automatically.
+| Path | What it is |
+|---|---|
+| `content.js` | **Everything you'd normally edit**: intro, education and work rows, ID badge, skills, interests, projects, art, music, resume, logos |
+| `index.html` | Page structure, and the newspaper clippings for ServiceNow, Ford, Microsoft, HackGT and Hytech Racing |
+| `styles.css` | All styling, with the design's values |
+| `script.js` | Builds the page from `content.js` and runs the interactions |
+| `data/books.json` | The bookshelf, written by the daily update (don't edit by hand) |
+| `scripts/` | Bookshelf update: `goodreads.mjs` (all Goodreads code), `update-books.mjs`, `import-goodreads-csv.mjs` |
+| `images/`, `fonts/` | Artwork, and the Geist fonts with their license |
+
+Common edits, all in `content.js`:
+
+- **Art:** set `title` (and optionally `medium`, `year`) on each piece. Captions stay hidden until a piece has a title.
+- **Project screenshots:** save the image in `images/` and set `screenshot` on the project. The GBA game can take one too.
+- **Logos:** set a logo to `null` to show the plain name instead (logos are trademarks; Georgia Tech and Northeastern ask for approval before use). `badgeSticker` is the Buzz sticker.
+- **Interests:** add or remove cards freely. `technical: true` makes a card black. The ring and the Technical / Non-technical buttons adapt.
+
+## Bookshelf (Goodreads)
+
+The Reading section and its menu item stay hidden until `data/books.json` has books. Visitors' browsers only read that file; Goodreads is contacted by the daily GitHub Action, never from the browser.
+
+1. **Turn on the daily update:** in GitHub, Settings > Secrets and variables > Actions > Variables, add `GOODREADS_USER_ID` (the number in your Goodreads profile URL). Then run "Update bookshelf" once from the Actions tab.
+2. **Page counts and dates finished:** Goodreads' widget doesn't include them. Export your library (Goodreads > My Books > Import and export), then run
+   `node scripts/import-goodreads-csv.mjs ~/Downloads/goodreads_library_export.csv`
+   and commit `data/goodreads-details.json`. It keeps only title, author, pages, rating and date read; the raw CSV (which can hold private notes) is git-ignored. Rerun it now and then; new books in between get page counts from Open Library when there's a confident match.
+
+The widget isn't a supported API. If it stops working, the page keeps showing the last good shelf, the Action run fails (so you get an email), and the fix belongs in `scripts/goodreads.mjs`.
+
+## Music
+
+Not decided yet, so the section and its menu item are hidden. For a hand-picked list, fill `tracks` in `content.js` with four `{ title, artist }`. For live data, Last.fm is the simplest (free API key, `user.getRecentTracks`); it would follow the same pattern as the bookshelf.
+
+## Before launch
+
+- [ ] Art captions (title, medium, year) for the six pieces, and confirm the drawings and their order
+- [ ] Schematic and SecureHub screenshots (they show empty slots now)
+- [ ] Goodreads user ID and library export, or leave Reading hidden
+- [ ] Music source, or leave Music hidden
+- [ ] Confirm the Microsoft resume bullets (present tense, but the role ended January 2026)
+- [ ] Logo permissions (Georgia Tech, Northeastern, Stuyvesant, companies, Buzz)
+- [ ] Never link or publish the GBA game's source (CS 2110 rules)
+- [ ] After launch, check that SVGs are served compressed: `curl -sI -H 'Accept-Encoding: gzip' https://jyuenbeep.github.io/personal-portfolio/images/laptop.svg | grep -i content-encoding`
