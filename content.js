@@ -128,7 +128,24 @@ window.SITE = {
     { src: "images/art/06.jpg", alt: "Ink drawing of a boy in a baseball cap", title: null, medium: null, year: null },
   ],
 
-  // Music: four tracks, each { title, artist }. Empty hides the section and its menu item.
-  // The source is not decided yet (hand-picked list here, or Last.fm; see README).
-  tracks: [],
+  // Music: four tracks, each { title, artist }. These are placeholders until you fill them in
+  // (or hook up Last.fm; see README).
+  tracks: [
+    { title: "Track title", artist: "Artist" },
+    { title: "Track title", artist: "Artist" },
+    { title: "Track title", artist: "Artist" },
+    { title: "Track title", artist: "Artist" },
+  ],
+
+  // Shown on the bookshelf until data/books.json has your Goodreads books.
+  placeholderBooks: [
+    { id: "p1", title: "Book title", author: "Author", pages: 330 },
+    { id: "p2", title: "Book title", author: "Author", pages: 240 },
+    { id: "p3", title: "Book title", author: "Author", pages: 410 },
+    { id: "p4", title: "Book title", author: "Author", pages: 190 },
+    { id: "p5", title: "Book title", author: "Author", pages: 300 },
+    { id: "p6", title: "Book title", author: "Author", pages: 370 },
+    { id: "p7", title: "Book title", author: "Author", pages: 280 },
+    { id: "p8", title: "Book title", author: "Author", pages: 350 },
+  ],
 };

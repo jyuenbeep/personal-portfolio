@@ -374,8 +374,10 @@ ${cap}</figure>`;
   document.querySelector('[data-do="toTech"]').addEventListener("click", () => page.spinTo(page.jumpTech));
   document.querySelector('[data-do="toFun"]').addEventListener("click", () => page.spinTo(page.jumpFun));
   page.renderTracks();
-  setHas("tracks", page.tracks.length > 0);
-  setHas("books", false);
+  // placeholder spines until the Goodreads data arrives
+  page.books = (SITE.placeholderBooks || []).slice(0, 10);
+  page.renderBooks();
+  setHas("all", true);
   fitHeader();
   window.addEventListener("resize", fitHeader);
   if (document.fonts) document.fonts.ready.then(fitHeader);
@@ -390,7 +392,7 @@ ${cap}</figure>`;
       const books = (data && Array.isArray(data.books) ? data.books : []).filter((b) => b && b.title).slice(0, 10);
       if (!books.length) return;
       page.books = books; page.state.book = 0;
-      page.renderBooks(); setHas("books", true); page.render();
+      page.renderBooks(); page.render();
     })
     .catch(() => {});
 })();

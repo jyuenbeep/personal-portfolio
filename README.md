@@ -30,7 +30,7 @@ Common edits, all in `content.js`:
 
 ## Bookshelf (Goodreads)
 
-The Reading section and its menu item stay hidden until `data/books.json` has books. Visitors' browsers only read that file; Goodreads is contacted by the daily GitHub Action, never from the browser.
+The Reading section shows placeholder spines (`placeholderBooks` in content.js) until `data/books.json` has books. Visitors' browsers only read that file; Goodreads is contacted by the daily GitHub Action, never from the browser.
 
 1. **Turn on the daily update:** in GitHub, Settings > Secrets and variables > Actions > Variables, add `GOODREADS_USER_ID` (the number in your Goodreads profile URL). Then run "Update bookshelf" once from the Actions tab.
 2. **Page counts and dates finished:** Goodreads' widget doesn't include them. Export your library (Goodreads > My Books > Import and export), then run
@@ -41,14 +41,14 @@ The widget isn't a supported API. If it stops working, the page keeps showing th
 
 ## Music
 
-Not decided yet, so the section and its menu item are hidden. For a hand-picked list, fill `tracks` in `content.js` with four `{ title, artist }`. For live data, Last.fm is the simplest (free API key, `user.getRecentTracks`); it would follow the same pattern as the bookshelf.
+Not decided yet, so the section shows four placeholder tracks. For a hand-picked list, replace `tracks` in `content.js` with four `{ title, artist }`. For live data, Last.fm is the simplest (free API key, `user.getRecentTracks`); it would follow the same pattern as the bookshelf.
 
 ## Before launch
 
 - [ ] Art captions (title, medium, year) for the six pieces, and confirm the drawings and their order
 - [ ] Schematic and SecureHub screenshots (they show empty slots now)
-- [ ] Goodreads user ID and library export, or leave Reading hidden
-- [ ] Music source, or leave Music hidden
+- [ ] Goodreads user ID and library export (the shelf shows placeholder books until then: `placeholderBooks` in content.js)
+- [ ] Music: replace the placeholder `tracks` in content.js, or pick Last.fm
 - [ ] Logo permissions (Georgia Tech, Northeastern, Stuyvesant, companies, Buzz)
 - [ ] Never link or publish the GBA game's source (CS 2110 rules)
 - [ ] After launch, check that SVGs are served compressed: `curl -sI -H 'Accept-Encoding: gzip' https://jyuenbeep.github.io/personal-portfolio/images/laptop.svg | grep -i content-encoding`
