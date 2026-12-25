@@ -12,12 +12,13 @@ Earlier versions are kept on the `v1`, `v2` and `v3` branches (`v3` is the macOS
 
 | Path | What it is |
 |---|---|
-| `content.js` | **Everything you'd normally edit**: intro, education and work rows, ID badge, skills, interests, projects, art, music, resume, logos |
+| `content.js` | **Everything you'd normally edit**: intro, links (including the resume PDF), education and work rows, ID badge, skills, interests, projects, art, music, logos |
 | `index.html` | Page structure, and the newspaper clippings for ServiceNow, Ford, Microsoft, HackGT and Hytech Racing |
 | `styles.css` | All styling, with the design's values |
 | `script.js` | Builds the page from `content.js` and runs the interactions |
 | `data/books.json` | The bookshelf, written by the daily update (don't edit by hand) |
 | `scripts/` | Bookshelf update: `goodreads.mjs` (all Goodreads code), `update-books.mjs`, `import-goodreads-csv.mjs` |
+| `files/JasmineYuen_Resume.pdf` | The resume that Open resume shows and Download resume saves. To update it, replace this file (same name) |
 | `images/`, `fonts/` | Artwork, and the Geist fonts with their license |
 
 Common edits, all in `content.js`:
@@ -48,7 +49,6 @@ Not decided yet, so the section and its menu item are hidden. For a hand-picked 
 - [ ] Schematic and SecureHub screenshots (they show empty slots now)
 - [ ] Goodreads user ID and library export, or leave Reading hidden
 - [ ] Music source, or leave Music hidden
-- [ ] Confirm the Microsoft resume bullets (present tense, but the role ended January 2026)
 - [ ] Logo permissions (Georgia Tech, Northeastern, Stuyvesant, companies, Buzz)
 - [ ] Never link or publish the GBA game's source (CS 2110 rules)
 - [ ] After launch, check that SVGs are served compressed: `curl -sI -H 'Accept-Encoding: gzip' https://jyuenbeep.github.io/personal-portfolio/images/laptop.svg | grep -i content-encoding`

@@ -60,6 +60,7 @@
       const key = a.dataset.link, url = SITE.links[key];
       if (!url) return a.remove();
       a.href = key === "email" ? "mailto:" + url : url;
+      if (key === "resume" && a.hasAttribute("download")) a.download = url.split("/").pop();
       if (!a.textContent.trim()) a.textContent = url;
     });
     document.querySelectorAll("[data-text]").forEach((el) => { el.textContent = SITE[el.dataset.text] || ""; });
@@ -163,18 +164,6 @@ ${facts([["Built with", p.built], ["When", p.when]])}</article>`;
 <div class="piece__tilt" style="--r: ${f.tilt}deg"><div class="piece__mat${f.stamp ? " stamp" : ""}" style="--ratio: ${f.ratio}">${pic}</div>${f.tape ? `<img src="images/tape.svg" alt="" class="tape" loading="lazy" style="${f.tape}">` : ""}</div>
 ${cap}</figure>`;
     }).join(""));
-  }
-
-  /* ---------- resume pop-up ---------- */
-  function renderResume() {
-    const r = SITE.resume;
-    const entry = (e, lines) => `<article><div class="resume__head"><p class="resume__org"><strong>${esc(e.name)}</strong>, ${esc(e.where || e.role)}</p><p class="resume__when">${esc(e.when)}</p></div>${lines}</article>`;
-    const bullets = (e) => entry(e, `<ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`);
-    $("resume-body").innerHTML =
-      `<h3>Education</h3>${r.education.map((e) => entry(e, e.lines.map((l) => `<p class="resume__line">${esc(l)}</p>`).join(""))).join("")}` +
-      `<h3>Experience</h3>${r.experience.map(bullets).join("")}` +
-      `<h3>Projects</h3>${r.projects.map(bullets).join("")}` +
-      `<h3>Skills</h3><p class="resume__skills">${esc(r.skills)}</p>`;
   }
 
   /* ---------- bookshelf (data/books.json, written by the daily update) ---------- */
@@ -355,39 +344,17 @@ ${cap}</figure>`;
     if (lastBand) lastBand.classList.add("is-last");
   }
 
-  /* ---------- resume dialog ---------- */
-  function wireResume() {
-    const box = $("resume"), dialog = box.querySelector("[role=dialog]");
-    let opener = null;
-    const close = () => { box.hidden = true; if (opener) opener.focus({ preventScroll: true }); };
-    document.querySelectorAll('[data-do="openResume"]').forEach((b) => b.addEventListener("click", (e) => {
-      opener = e.currentTarget; box.hidden = false; $("close-resume").focus({ preventScroll: true });
-    }));
-    $("close-resume").addEventListener("click", close);
-    dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
-    dialog.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") return close();
-      if (e.key !== "Tab") return;
-      // keep keyboard focus inside the pop-up
-      const f = [...dialog.querySelectorAll("a[href], button")];
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
-  }
-
   /* ---------- start ---------- */
   fillLinks();
   pathRow($("education-row"), SITE.education, false);
   pathRow($("work-row"), SITE.work, true);
-  renderBadge(); renderSkills(); renderCutouts(); renderProjects(); renderArt(); renderResume();
+  renderBadge(); renderSkills(); renderCutouts(); renderProjects(); renderArt();
 
   const page = new Page();
   page.buildRing();
   document.querySelectorAll(".job").forEach((a) => a.addEventListener("click", (e) => page.showJob(e, a)));
   document.querySelector('[data-do="toTech"]').addEventListener("click", () => page.spinTo(page.jumpTech));
   document.querySelector('[data-do="toFun"]').addEventListener("click", () => page.spinTo(page.jumpFun));
-  wireResume();
   page.renderTracks();
   setHas("tracks", page.tracks.length > 0);
   setHas("books", false);

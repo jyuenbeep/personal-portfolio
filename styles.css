@@ -52,7 +52,7 @@ img { max-width: 100%; }
 .intro { flex: 0 1 min(512px, 38%); min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .intro__text { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.18; letter-spacing: -0.015em; text-wrap: pretty; }
 .intro__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; font-weight: 500; }
-.btn-blue { min-height: 50px; padding: 0 24px; border: 0; background: var(--blue); color: #FFFFFF; font: 600 17px var(--sans); cursor: pointer; }
+.btn-blue { display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 50px; padding: 0 24px; border: 0; background: var(--blue); color: #FFFFFF; font: 600 17px var(--sans); cursor: pointer; }
 
 /* Education and Work rows: small, blue, quiet */
 .path { margin-top: 16px; color: var(--blue); }
@@ -71,7 +71,7 @@ img { max-width: 100%; }
 .job:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* resume illustration */
-.hero { position: absolute; z-index: 4; left: 41%; top: 26px; width: 36.5%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; transition: translate .2s ease-out; }
+.hero { display: block; position: absolute; z-index: 4; left: 41%; top: 26px; width: 36.5%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; transition: translate .2s ease-out; }
 .hero:hover { translate: 0 -10px; }
 .hero__scrap { position: absolute; left: -2%; top: 16%; width: 108%; height: 74%; max-width: none; transform: rotate(7deg); }
 .hero__stack { position: relative; display: block; width: 100%; height: auto; transform: rotate(-5deg); }
@@ -309,27 +309,6 @@ img { max-width: 100%; }
 .airmail__to a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .airmail__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 14px; font-size: 18px; font-weight: 500; }
 
-/* ---------- resume pop-up ---------- */
-.resume { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 10, 90, 0.82); padding: clamp(12px, 3vw, 44px) clamp(10px, 3vw, 40px) 60px; font-family: var(--sans); }
-.resume__paper { position: relative; max-width: 940px; box-sizing: border-box; margin: 0 auto; background: #FFFFFF; color: #000000; padding: clamp(20px, 5vw, 64px); box-shadow: 0 4px 10px rgba(0, 6, 46, 0.4), 0 24px 60px rgba(0, 6, 46, 0.45); }
-.resume__bar { position: sticky; top: 12px; z-index: 2; height: 0; display: flex; justify-content: flex-end; }
-.resume__close { height: 46px; padding: 0 20px; border: 0; background: #000000; color: #FFFFFF; font: 600 16px var(--sans); cursor: pointer; }
-.resume__name { margin: 0; padding-right: 100px; font-size: clamp(44px, 7vw, 86px); line-height: 0.95; font-weight: 600; letter-spacing: -0.06em; }
-.resume__name span { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; }
-.resume__links { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 16px; font-weight: 500; }
-.resume h3 { margin: 34px 0 0; padding-bottom: 8px; border-bottom: 2px solid var(--blue); font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.1; letter-spacing: -0.015em; color: var(--blue); }
-.resume article { padding-top: 18px; }
-.resume__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; }
-.resume__org { margin: 0; font-size: 18px; line-height: 1.35; }
-.resume__org strong { font-weight: 600; }
-.resume__when { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.resume__line { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
-.resume__line + .resume__line { margin-top: 6px; }
-.resume ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; }
-.resume__skills { margin: 16px 0 0; font-size: 16px; line-height: 1.55; }
-@keyframes unfold { from { transform: translateY(30px) rotate(-1.5deg); } to { transform: none; } }
-.unfold { animation: unfold .28s ease-out; }
-
 /* ---------- breakpoints (from the design) ---------- */
 @media (max-width: 1330px) {
   .hero { left: 40.5%; width: 29.5%; }
@@ -367,7 +346,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 380px) { .gba { zoom: .8; } }
 @media (prefers-reduced-motion: reduce) {
-  .spinning, .cursor, .unfold { animation: none; }
+  .spinning, .cursor { animation: none; }
   .sheet, .sheet.lit, .job .crest { transition: none; }
   .hero, .obj img, .piece, .book, .ink img, .ink::after { transition: none; }
 }
