@@ -70,7 +70,7 @@
   function pathRow(list, items, isWork) {
     list.innerHTML = items.map((it, i) => {
       const logo = it.logo && SITE.logos[it.logo];
-      const crest = logo ? `<span class="crest"><img src="${esc(logo.src)}" alt="" style="height: ${logo.height}px"></span>` : "";
+      const crest = logo ? `<span class="crest"><img src="${esc(logo.src)}" alt="" style="height: ${(logo.height / 64 * 100).toFixed(1)}%"></span>` : "";
       const body = `${crest}<span class="nm">${esc(it.name)}</span><span class="cap">${it.lines.map(esc).join("<br>")}</span>`;
       const inner = isWork ? `<a class="job" href="#${esc(it.clipping)}" data-to="${esc(it.clipping)}">${body}</a>` : body;
       return `<li${logo ? "" : ' class="no-logo"'}>${inner}${i < items.length - 1 ? ARROW : ""}</li>`;
@@ -344,6 +344,24 @@ ${cap}</figure>`;
     if (lastBand) lastBand.classList.add("is-last");
   }
 
+  /* ---------- first screen: fit the whole header on a laptop screen ---------- */
+  // Lowers --k (header sizes in styles.css) until everything down to the Work row and the
+  // bottom of the ID badge is visible without scrolling. Tablets and phones keep the design.
+  function fitHeader() {
+    const root = document.documentElement, room = window.innerHeight - 28;
+    root.style.setProperty("--k", "1");
+    if (window.innerWidth <= 1060) return;
+    const parts = [".intro", ".hero", ".badge__card", ".badge__sticker"].map((s) => document.querySelector(s)).filter(Boolean);
+    const bottom = () => Math.max(...parts.map((el) => el.getBoundingClientRect().bottom + window.scrollY));
+    let k = 1;
+    for (let i = 0; i < 12; i++) {
+      const b = bottom();
+      if (b <= room || k <= 0.5) break;
+      k = Math.max(0.5, k * Math.min(0.985, room / b));
+      root.style.setProperty("--k", k.toFixed(3));
+    }
+  }
+
   /* ---------- start ---------- */
   fillLinks();
   pathRow($("education-row"), SITE.education, false);
@@ -358,6 +376,10 @@ ${cap}</figure>`;
   page.renderTracks();
   setHas("tracks", page.tracks.length > 0);
   setHas("books", false);
+  fitHeader();
+  window.addEventListener("resize", fitHeader);
+  if (document.fonts) document.fonts.ready.then(fitHeader);
+  window.addEventListener("load", fitHeader);
   page.startRing();
   page.render();
 
