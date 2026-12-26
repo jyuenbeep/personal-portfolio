@@ -61,4 +61,4 @@ Clicking the resume drawing opens `files/resume-preview.png` with a Download PDF
 
 ## Tab icon
 
-`favicon.svg` is a "J" traced from Dancing Script (SIL Open Font License); `favicon.png` and `apple-touch-icon.png` are renders of it.
+`favicon.svg` is the "J" from Snell Roundhand Black (a macOS font), outlined as a path; `favicon.png` and `apple-touch-icon.png` are renders of it.
