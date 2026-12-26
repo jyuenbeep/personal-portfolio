@@ -91,7 +91,8 @@
     let n = 0;
     $("skills").insertAdjacentHTML("beforeend", SITE.skills.map((g) => `<div><h4>${esc(g.group)}</h4><ul class="chips">${g.items.map((s) => {
       const i = n++;
-      return `<li class="tear-${"abc"[i % 3]}${i % 5 === 2 ? " is-white" : ""}" style="--r: ${rot[i % 5]}deg">${esc(s)}</li>`;
+      const best = (SITE.best || []).includes(s);
+      return `<li class="tear-${"abc"[i % 3]}${best ? " is-best" : ""}" style="--r: ${rot[i % 5]}deg">${esc(s)}${best ? '<span class="visually-hidden"> (top skill)</span>' : ""}</li>`;
     }).join("")}</ul></div>`).join(""));
   }
 
@@ -362,6 +363,27 @@ ${cap}</figure>`;
     }
   }
 
+  /* ---------- resume preview: look first, then download ---------- */
+  function wireResume() {
+    const box = $("resume"), dialog = box.querySelector("[role=dialog]"), img = $("resume-img"), opener = $("open-resume");
+    const close = () => { box.hidden = true; document.body.style.overflow = ""; opener.focus({ preventScroll: true }); };
+    opener.addEventListener("click", () => {
+      if (!img.getAttribute("src")) img.src = SITE.links.resumePreview;
+      box.hidden = false; document.body.style.overflow = "hidden";
+      $("close-resume").focus({ preventScroll: true });
+    });
+    $("close-resume").addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      // keep keyboard focus inside the preview
+      const f = [...dialog.querySelectorAll("a[href], button")], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   /* ---------- start ---------- */
   fillLinks();
   pathRow($("education-row"), SITE.education, false);
@@ -378,6 +400,7 @@ ${cap}</figure>`;
   page.books = (SITE.placeholderBooks || []).slice(0, 10);
   page.renderBooks();
   setHas("all", true);
+  wireResume();
   fitHeader();
   window.addEventListener("resize", fitHeader);
   if (document.fonts) document.fonts.ready.then(fitHeader);

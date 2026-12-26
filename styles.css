@@ -162,7 +162,8 @@ img { max-width: 100%; }
 .skills h4 { margin: 0 0 7px; font-size: 16px; font-weight: 600; }
 .chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 7px; font-size: 16px; font-weight: 500; color: #000000; }
 .chips li { padding: 4px 10px 5px; background: var(--pale); transform: rotate(var(--r)); }
-.chips li.is-white { background: #FFFFFF; }
+.chips li.is-best { background: #000000; color: #FFFFFF; font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tear-a { clip-path: polygon(0% 6%, 100% 0%, 98% 100%, 1% 94%); }
 .tear-b { clip-path: polygon(1% 0%, 99% 7%, 100% 95%, 0% 100%); }
 .tear-c { clip-path: polygon(0% 0%, 98% 4%, 100% 100%, 2% 95%); }
@@ -312,6 +313,18 @@ img { max-width: 100%; }
 .airmail__to a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .airmail__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 14px; font-size: 18px; font-weight: 500; }
 
+/* ---------- resume preview ---------- */
+.viewer { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 10, 90, 0.82); padding: clamp(12px, 3vw, 44px) clamp(10px, 3vw, 40px) 60px; font-family: var(--sans); }
+.viewer__box { max-width: 900px; margin: 0 auto; background: #FFFFFF; color: #000000; box-shadow: 0 4px 10px rgba(0, 6, 46, 0.4), 0 24px 60px rgba(0, 6, 46, 0.45); }
+.viewer__bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 14px 12px 22px; background: #FFFFFF; border-bottom: 2px solid var(--blue); }
+.viewer__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.1; letter-spacing: -0.015em; color: var(--blue); }
+.viewer__actions { display: flex; gap: 10px; }
+.viewer__download { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.viewer__close { height: 46px; padding: 0 20px; border: 0; background: #000000; color: #FFFFFF; font: 600 16px var(--sans); cursor: pointer; }
+.viewer__page { display: block; width: 100%; height: auto; }
+@keyframes unfold { from { transform: translateY(30px) rotate(-1.5deg); } to { transform: none; } }
+.unfold { animation: unfold .28s ease-out; }
+
 /* ---------- breakpoints (from the design) ---------- */
 @media (max-width: 1330px) {
   .hero { --w: 29.5%; }
@@ -350,7 +363,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 380px) { .gba { zoom: .8; } }
 @media (prefers-reduced-motion: reduce) {
-  .spinning, .cursor { animation: none; }
+  .spinning, .cursor, .unfold { animation: none; }
   .sheet, .sheet.lit, .job .crest { transition: none; }
   .hero, .obj img, .piece, .book, .ink img, .ink::after { transition: none; }
 }

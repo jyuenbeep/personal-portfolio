@@ -8,7 +8,8 @@ window.SITE = {
     email: "jasminey023@gmail.com",
     linkedin: "https://www.linkedin.com/in/jasmineyiyuen/",
     github: "https://github.com/jyuenbeep",
-    resume: "files/JasmineYuen_Resume.pdf", // the PDF that Open resume shows and Download resume saves
+    resume: "files/JasmineYuen_Resume.pdf", // what Download saves
+    resumePreview: "files/resume-preview.png", // image shown when the resume drawing is clicked (see README to update)
   },
 
   // Company and school logos are trademarks. Set any of these to null to show
@@ -51,11 +52,13 @@ window.SITE = {
     ],
   },
 
+  // Skills: names in `best` come first in their group and are highlighted
   skills: [
-    { group: "Languages", items: ["Java", "Python", "SQL", "Kotlin", "TypeScript", "HTML/CSS", "C"] },
-    { group: "Frameworks and cloud", items: ["React", "Flask", "REST APIs", "Google Cloud Platform", "Red Hat Developer Hub", "JUnit"] },
-    { group: "Tools", items: ["Git", "IntelliJ", "Visual Studio", "Command line", "Blender"] },
+    { group: "Languages", items: ["Python", "Java", "TypeScript", "HTML/CSS", "SQL", "Kotlin", "C"] },
+    { group: "Frameworks and cloud", items: ["Kubernetes/Docker", "React", "Flask", "REST APIs", "Google Cloud Platform", "Red Hat Developer Hub", "JUnit"] },
+    { group: "Tools", items: ["Git", "Command line", "IntelliJ", "Visual Studio", "Blender"] },
   ],
+  best: ["Python", "Java", "TypeScript", "HTML/CSS", "Kubernetes/Docker", "Git", "Command line"],
 
   // Interests ring. Technical cards are black, the rest white. Add or remove freely:
   // the ring, the tilt and the Technical / Non-technical jumps adapt.

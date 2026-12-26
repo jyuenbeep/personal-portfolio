@@ -52,3 +52,13 @@ Not decided yet, so the section shows four placeholder tracks. For a hand-picked
 - [ ] Logo permissions (Georgia Tech, Northeastern, Stuyvesant, companies, Buzz)
 - [ ] Never link or publish the GBA game's source (CS 2110 rules)
 - [ ] After launch, check that SVGs are served compressed: `curl -sI -H 'Accept-Encoding: gzip' https://jyuenbeep.github.io/personal-portfolio/images/laptop.svg | grep -i content-encoding`
+
+## Resume preview
+
+Clicking the resume drawing opens `files/resume-preview.png` with a Download PDF button. After replacing `files/JasmineYuen_Resume.pdf`, regenerate the preview:
+
+    qlmanage -t -s 2200 -o /tmp files/JasmineYuen_Resume.pdf && mv /tmp/JasmineYuen_Resume.pdf.png files/resume-preview.png
+
+## Tab icon
+
+`favicon.svg` is a "J" traced from Dancing Script (SIL Open Font License); `favicon.png` and `apple-touch-icon.png` are renders of it.
