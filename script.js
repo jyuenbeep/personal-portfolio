@@ -296,9 +296,18 @@ ${cap}</figure>`;
         const [bg, fg] = SPINES[c];
         const w = b.pages ? Math.max(44, Math.round(b.pages / 4.6)) : 64;
         const h = 205 + (hash((b.id || "") + b.title + b.author) % 126); // same height on every load
-        return `<button type="button" class="book${bg === "#FFFFFF" ? " is-white" : ""}" data-pick="${i}" aria-pressed="false" aria-label="${esc(b.title)} by ${esc(b.author)}" style="width: ${w}px; height: ${h}px; --bg: ${bg}; --fg: ${fg}"><span class="book__title">${esc(b.title)}</span></button>`;
+        return `<button type="button" class="book${bg === "#FFFFFF" ? " is-white" : ""}" data-pick="${i}" aria-pressed="false" aria-label="${esc(b.title)} by ${esc(b.author)}" data-w="${w}" style="width: ${w}px; height: ${h}px; --bg: ${bg}; --fg: ${fg}"><span class="book__title">${esc(b.title)}</span></button>`;
       }).join("");
       $("books").querySelectorAll(".book").forEach((el) => el.addEventListener("click", () => this.setState({ book: Number(el.dataset.pick) })));
+    }
+    // shrink spines evenly when the shelf is wider than its column, so every book stays in view
+    fitShelf() {
+      const shelf = $("books"), all = [...shelf.querySelectorAll(".book")];
+      if (!all.length) return;
+      const room = shelf.parentElement.clientWidth - 3 * (all.length - 1);
+      const total = all.reduce((s, el) => s + Number(el.dataset.w), 0);
+      const f = Math.min(1, room / total);
+      all.forEach((el) => { el.style.width = Math.max(30, Math.floor(Number(el.dataset.w) * f)) + "px"; });
     }
     renderTracks() {
       $("tracks").innerHTML = this.tracks.map((t, i) => `<button type="button" class="track" data-pick="${i}" aria-pressed="false"><span class="track__title">${esc(t.title)}</span><span>${esc(t.artist)}</span></button>`).join("");
@@ -400,9 +409,10 @@ ${cap}</figure>`;
   page.books = (SITE.placeholderBooks || []).slice(0, 10);
   page.renderBooks();
   setHas("all", true);
+  page.fitShelf();
   wireResume();
   fitHeader();
-  window.addEventListener("resize", fitHeader);
+  window.addEventListener("resize", () => { fitHeader(); page.fitShelf(); });
   if (document.fonts) document.fonts.ready.then(fitHeader);
   window.addEventListener("load", fitHeader);
   page.startRing();
@@ -415,7 +425,7 @@ ${cap}</figure>`;
       const books = (data && Array.isArray(data.books) ? data.books : []).filter((b) => b && b.title).slice(0, 10);
       if (!books.length) return;
       page.books = books; page.state.book = 0;
-      page.renderBooks(); page.render();
+      page.renderBooks(); page.fitShelf(); page.render();
     })
     .catch(() => {});
 })();

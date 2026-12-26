@@ -1,8 +1,8 @@
 name: Update bookshelf
 
 # Once a day, refresh data/books.json from Goodreads and republish the site if it changed.
-# Turn it on by adding a repository variable GOODREADS_USER_ID
-# (Settings > Secrets and variables > Actions > Variables).
+# Reads the public "read" shelf of Goodreads user 50146388 (goodreads.com/user/show/50146388-jas).
+# A repository variable GOODREADS_USER_ID, if set, overrides it.
 on:
   schedule:
     - cron: "17 10 * * *"
@@ -16,7 +16,6 @@ concurrency: update-books
 
 jobs:
   books:
-    if: ${{ vars.GOODREADS_USER_ID != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +25,7 @@ jobs:
       - name: Fetch the read shelf
         run: node scripts/update-books.mjs
         env:
-          GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID }}
+          GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID || '50146388' }}
       - name: Commit and republish if the shelf changed
         env:
           GH_TOKEN: ${{ github.token }}

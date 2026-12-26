@@ -32,7 +32,7 @@ Common edits, all in `content.js`:
 
 The Reading section shows placeholder spines (`placeholderBooks` in content.js) until `data/books.json` has books. Visitors' browsers only read that file; Goodreads is contacted by the daily GitHub Action, never from the browser.
 
-1. **Turn on the daily update:** in GitHub, Settings > Secrets and variables > Actions > Variables, add `GOODREADS_USER_ID` (the number in your Goodreads profile URL). Then run "Update bookshelf" once from the Actions tab.
+1. **Daily update:** on. The "Update bookshelf" Action reads the public read shelf of Goodreads user 50146388 every morning (set a `GOODREADS_USER_ID` repository variable to use a different account). Run it any time from the Actions tab to refresh right away.
 2. **Page counts and dates finished:** Goodreads' widget doesn't include them. Export your library (Goodreads > My Books > Import and export), then run
    `node scripts/import-goodreads-csv.mjs ~/Downloads/goodreads_library_export.csv`
    and commit `data/goodreads-details.json`. It keeps only title, author, pages, rating and date read; the raw CSV (which can hold private notes) is git-ignored. Rerun it now and then; new books in between get page counts from Open Library when there's a confident match.
@@ -47,7 +47,8 @@ Not decided yet, so the section shows four placeholder tracks. For a hand-picked
 
 - [ ] Art captions (title, medium, year) for the six pieces, and confirm the drawings and their order
 - [ ] Schematic and SecureHub screenshots (they show empty slots now)
-- [ ] Goodreads user ID and library export (the shelf shows placeholder books until then: `placeholderBooks` in content.js)
+- [x] Goodreads shelf connected
+- [ ] Optional: Goodreads library export for exact page counts and dates finished
 - [ ] Music: replace the placeholder `tracks` in content.js, or pick Last.fm
 - [ ] Logo permissions (Georgia Tech, Northeastern, Stuyvesant, companies, Buzz)
 - [ ] Never link or publish the GBA game's source (CS 2110 rules)

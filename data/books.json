@@ -1,4 +1,95 @@
 {
-  "updatedAt": null,
-  "books": []
+  "updatedAt": "2026-12-26T00:46:07Z",
+  "books": [
+    {
+      "id": null,
+      "title": "Notes from Underground",
+      "author": "Fyodor Dostoevsky",
+      "pages": 156,
+      "rating": 4,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/8280934621?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "A Room of One’s Own",
+      "author": "Virginia Woolf",
+      "pages": null,
+      "rating": 3,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/5430792687?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "The Year of Magical Thinking",
+      "author": "Joan Didion",
+      "pages": 242,
+      "rating": 4,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/8179434996?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "Normal People",
+      "author": "Sally Rooney",
+      "pages": 304,
+      "rating": 4,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/8179456507?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "East of Eden",
+      "author": "John Steinbeck",
+      "pages": 613,
+      "rating": 5,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/8179460656?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro",
+      "pages": 253,
+      "rating": 5,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/5430781852?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "Exit West",
+      "author": "Mohsin Hamid",
+      "pages": 231,
+      "rating": 4,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/5197850505?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "A Tale for the Time Being",
+      "author": "Ruth Ozeki",
+      "pages": 438,
+      "rating": 5,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/8286024848?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "Pachinko",
+      "author": "Min Jin Lee",
+      "pages": 560,
+      "rating": 4,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/5197856078?utm_medium=api&utm_source=custom_widget"
+    },
+    {
+      "id": null,
+      "title": "Crying in H Mart",
+      "author": "Michelle Zauner",
+      "pages": 256,
+      "rating": 5,
+      "dateRead": null,
+      "url": "https://www.goodreads.com/review/show/5197853930?utm_medium=api&utm_source=custom_widget"
+    }
+  ]
 }
