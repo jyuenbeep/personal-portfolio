@@ -81,17 +81,40 @@ window.SITE = {
   ],
 
   // The first project is the large one. `show` picks the picture:
-  //   window: a screenshot in a window (set `screenshot`, or it shows an empty slot)
+  //   window: screenshots in a window (`shots`: { src, alt } pictures or { video, poster, alt } recordings; none shows an empty slot)
   //   phone:  the WanderSync phone drawing
-  //   gba:    the drawing of the typing game on a Game Boy Advance
+  //   gba:    the drawing of the typing game on a Game Boy Advance (`video` and `poster` play a recording on its screen)
+  // `shots` live in images/projects/; `links` sit under the text.
   projects: [
     {
       name: "Schematic",
       tagline: "Watches third-party APIs and flags breaking changes for an early-stage startup",
       text: "Takes scheduled snapshots of third-party API responses, compares their schemas, and sends an alert by severity when something breaks. JWT auth, bcrypt hashing and parameterized queries keep it secure.",
-      built: "Node.js, Express, PostgreSQL, Prisma",
+      built: "React, TypeScript, Node.js, Express, PostgreSQL, Prisma",
       when: "Jan 2026 to present",
-      show: "window", screenshot: null, screenshotAlt: "Schematic", sticker: "braces",
+      show: "window", sticker: "braces",
+      shots: [
+        { video: "images/projects/schematic-demo.mp4", poster: "images/projects/schematic-demo-poster.jpg", alt: "Screen recording of Schematic: searching the monitored APIs, opening one's event history, reading an alert and its schema diff, then switching to light mode" },
+        { src: "images/projects/schematic-dashboard.jpg", alt: "Schematic dashboard monitoring 18 live APIs, with two critical breaking-change alerts" },
+        { src: "images/projects/schematic-history.jpg", alt: "An API's page in Schematic: uptime trend and an event history showing a breaking change" },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/s-vanshikaa/Team5-CS4803" }],
+    },
+    {
+      name: "Compass AI",
+      tagline: "Routes Microsoft support escalations to the right team",
+      text: "Built with a Microsoft engineer and 8 other fellows. A Python pipeline scores each of 661 escalations and picks the team it should go to; the React app shows why, with a confidence score, plus analytics across the queue.",
+      built: "React, Express, Python, scikit-learn",
+      when: "Sept 2025 to Jan 2026",
+      show: "window", sticker: "chip",
+      shots: [
+        { video: "images/projects/compass-demo.mp4", poster: "images/projects/compass-demo-poster.jpg", alt: "Screen recording of Compass AI: filtering to critical escalations, opening one to see why it was routed, browsing analytics, then switching to dark mode" },
+        { src: "images/projects/compass-escalations.jpg", alt: "Compass AI escalation queue with priority filters and an AI confidence bar on each card" },
+        { src: "images/projects/compass-escalations-dark.jpg", alt: "The Compass AI escalation queue in dark mode" },
+        { src: "images/projects/compass-routing.jpg", alt: "One escalation in Compass AI with time to SLA and its AI routing confidence" },
+        { src: "images/projects/compass-analytics-dark.jpg", alt: "Compass AI analytics in dark mode: critical issues, high priority, AI confidence and SLA at risk" },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/sailalithkanumuri8/CompassAI" }],
     },
     {
       name: "SecureHub",
@@ -99,15 +122,14 @@ window.SITE = {
       text: "I led a team of 8 in a business hackathon. We analyzed large CSV datasets and built interactive charts that people can filter.",
       built: "Python, pandas, Flask, SQLite, Kubernetes",
       when: "Dec 2023 to May 2024",
-      show: "window", screenshot: null, screenshotAlt: "SecureHub", sticker: "lock",
-    },
-    {
-      name: "WanderSync",
-      tagline: "An Android travel planner that syncs in real time",
-      text: "As lead developer I designed the interface and the Firebase database behind it. It keeps accounts, itineraries, contacts and settings in sync.",
-      built: "Java, Android Studio, Firebase",
-      when: "Sept to Dec 2024",
-      show: "phone",
+      show: "window", sticker: "lock",
+      shots: [
+        { video: "images/projects/securehub-demo.mp4", poster: "images/projects/securehub-demo-poster.jpg", alt: "Screen recording of SecureHub: the quiz, the data breach chart re-drawn with the sliders, and the password generator" },
+        { src: "images/projects/securehub-breaches.jpg", alt: "SecureHub chart of records lost in data breaches, with sliders to filter the table" },
+        { src: "images/projects/securehub-quiz.jpg", alt: "SecureHub cybersecurity quiz" },
+        { src: "images/projects/securehub-passwords.jpg", alt: "SecureHub password generator and a table of how fast passwords can be cracked" },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/jyuenbeep/Start-Summit" }],
     },
     {
       // Do not link or publish this game's source: the CS 2110 rules forbid sharing homework code.
@@ -117,7 +139,13 @@ window.SITE = {
       built: "C, mGBA, the CS 2110 Docker image",
       when: "Spring 2025",
       show: "gba", sticker: "banana",
+      video: "images/projects/gba-demo.mp4", poster: "images/projects/gba-demo-poster.jpg",
+      videoAlt: "Recording of the typing game on a Game Boy Advance: the title screen, letters turning blue or red as they are typed, feeding the banana to the monkey, then the FIN screen",
     },
+  ],
+  // One-line mentions under the projects, for work without a picture or a public repo.
+  moreProjects: [
+    { name: "WanderSync", text: "an Android travel planner that syncs in real time, which I led for CS 2340, Objects and Design", built: "Java, Firebase", when: "Fall 2024" },
   ],
 
   // Art collage: six pieces, in the order of the frames on the page.

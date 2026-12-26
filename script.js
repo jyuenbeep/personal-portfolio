@@ -55,6 +55,13 @@
   const facts = (rows, cls = "facts") => `<dl class="${cls}">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const slot = (label) => `<div class="slot" data-picture-slot>${esc(label)}</div>`;
 
+  // brand marks (16 x 16), drawn before LinkedIn and GitHub links
+  const MARKS = {
+    github: "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z",
+    linkedin: "M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z",
+  };
+  const mark = (key, cls, size) => `<svg class="${cls}" viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true" focusable="false"><path fill="currentColor" d="${MARKS[key]}"/></svg>`;
+
   function fillLinks() {
     document.querySelectorAll("[data-link]").forEach((a) => {
       const key = a.dataset.link, url = SITE.links[key];
@@ -62,6 +69,7 @@
       a.href = key === "email" ? "mailto:" + url : url;
       if (key === "resume" && a.hasAttribute("download")) a.download = url.split("/").pop();
       if (!a.textContent.trim()) a.textContent = url;
+      if (MARKS[key] && !a.querySelector("svg")) { a.classList.add("tap--icon"); a.insertAdjacentHTML("afterbegin", mark(key, "tap__icon", "1em")); }
     });
     document.querySelectorAll("[data-text]").forEach((el) => { el.textContent = SITE[el.dataset.text] || ""; });
   }
@@ -108,7 +116,14 @@
 
   /* ---------- projects ---------- */
   function windowShow(p, ratio, tilt, sticker) {
-    const pic = p.screenshot ? `<img class="window__shot" src="${esc(p.screenshot)}" alt="${esc(p.screenshotAlt || p.name)}" loading="lazy">` : slot(p.name + " screenshot");
+    const shots = p.shots || (p.screenshot ? [{ src: p.screenshot, alt: p.screenshotAlt || p.name }] : []);
+    const many = shots.length > 1;
+    const pic = !shots.length ? slot(p.name + " screenshot")
+      : `<div class="shots" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(p.name)} screenshots">${shots.map((s) =>
+          s.video
+          ? `<video class="window__shot" src="${esc(s.video)}" poster="${esc(s.poster || "")}" muted loop playsinline preload="none" aria-label="${esc(s.alt || p.name)}"></video>`
+          : `<img class="window__shot" src="${esc(s.src)}" alt="${esc(s.alt || p.name)}" loading="lazy">`).join("")}</div>` +
+        (many ? `<div class="shots__nav"><button type="button" class="shots__btn" data-dir="-1" aria-label="Previous screenshot">&larr;</button><span class="shots__count" aria-live="polite">1 / ${shots.length}</span><button type="button" class="shots__btn" data-dir="1" aria-label="Next screenshot">&rarr;</button></div>` : "");
     return `<div class="window" style="--r: ${tilt}deg; --ratio: ${ratio}"><div class="window__bar" aria-hidden="true">${esc(p.name)}${WINDOW_ICONS}</div>${pic}</div>` +
       (p.sticker ? `<img src="images/${esc(p.sticker)}.svg" alt="" class="sticker" loading="lazy" style="${sticker}">` : "");
   }
@@ -116,12 +131,17 @@
     return `<div class="phone"><img src="images/globe.svg" alt="A globe with a travel route, drawn in ones and zeros, on a phone screen" loading="lazy"><span>${esc(p.name)}</span></div>`;
   }
   function gbaShow(p) {
-    const screen = p.screenshot
+    const screen = p.video
+      ? `<video class="gba__shot" src="${esc(p.video)}" poster="${esc(p.poster || "")}" muted loop playsinline preload="none"></video>`
+      : p.screenshot
       ? `<img class="gba__shot" src="${esc(p.screenshot)}" alt="">`
       : `<span style="left: 0; right: 0; top: 16px; font-size: 11px; line-height: 1.2; color: #000">type the letters as<br>fast as you can!</span>
 <span style="left: 0; right: 0; top: 64px; font-size: 24px; line-height: 1; letter-spacing: 0.03em; color: #8A8F9E; white-space: nowrap"><span style="color: #0B24FB">ablrud</span>lbaru</span>
 <span style="left: 8px; bottom: 10px; font-size: 12px; line-height: 1; color: #000">Seconds: 7</span>`;
-    return `<div class="gba" role="img" aria-label="${p.screenshot ? "The typing game running on a Game Boy Advance" : "The typing game on a handheld console: grey letters turn blue as they are typed, above a seconds counter"}">
+    const label = p.video ? p.videoAlt || "Recording of the typing game running on a Game Boy Advance"
+      : p.screenshot ? "The typing game running on a Game Boy Advance"
+      : "The typing game on a handheld console: grey letters turn blue as they are typed, above a seconds counter";
+    return `<div class="gba" role="img" aria-label="${esc(label)}">
 <div class="gba__shoulder" aria-hidden="true" style="left: 26px"></div><div class="gba__shoulder" aria-hidden="true" style="right: 26px"></div>
 <div class="gba__body" aria-hidden="true">${DPAD}
 <div class="gba__btn" style="left: 352px; top: 62px"></div><div class="gba__btn" style="left: 326px; top: 92px"></div>
@@ -132,26 +152,70 @@ ${p.sticker ? `<img src="images/${esc(p.sticker)}.svg" alt="" class="sticker" lo
 </div>`;
   }
 
+  // the GitHub mark, shown before any link to github.com
+  const GITHUB_MARK = mark("github", "proj__icon", 18);
+  const projLinks = (p) => p.links && p.links.length ? `<p class="proj__links">${p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${/^https:\/\/github\.com\//.test(l.href) ? GITHUB_MARK : ""}${esc(l.label)} <span aria-hidden="true">&nearr;</span></a>`).join("")}</p>` : "";
+  // the recording on the GBA screen plays while the console is on screen (never on its own with reduced motion)
+  function wireGba() {
+    document.querySelectorAll("video.gba__shot").forEach((v) => {
+      if (calm.matches) { v.controls = true; return; }
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+      }, { threshold: 0.4 }).observe(v);
+    });
+  }
+  // screenshot strips: swipe, scroll, or use the arrows
+  function wireShots() {
+    document.querySelectorAll(".window").forEach((win) => {
+      const strip = win.querySelector(".shots"), count = win.querySelector(".shots__count");
+      if (!strip || !count) return;
+      const n = strip.children.length, at = () => Math.round(strip.scrollLeft / strip.clientWidth);
+      // recordings play only while their slide is showing and the window is on screen (never on their own with reduced motion)
+      let seen = false;
+      const syncVideo = () => [...strip.children].forEach((el, i) => {
+        if (el.tagName !== "VIDEO") return;
+        if (seen && i === at() && !calm.matches) { el.preload = "auto"; el.play().catch(() => {}); } else el.pause();
+      });
+      if (strip.querySelector("video")) {
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; syncVideo(); }, { threshold: 0.4 }).observe(strip);
+        if (calm.matches) strip.querySelectorAll("video").forEach((v) => { v.controls = true; });
+      }
+      strip.addEventListener("scroll", () => { count.textContent = `${at() + 1} / ${n}`; syncVideo(); }, { passive: true });
+      win.querySelectorAll(".shots__btn").forEach((b) => b.addEventListener("click", () => {
+        const next = (at() + Number(b.dataset.dir) + n) % n;
+        strip.scrollTo({ left: next * strip.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
+      }));
+      strip.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault(); win.querySelector(`.shots__btn[data-dir="${e.key === "ArrowLeft" ? -1 : 1}"]`).click();
+      });
+    });
+  }
+
   function renderProjects() {
     const [first, ...rest] = SITE.projects;
     const box = $("project-list");
     if (first) box.insertAdjacentHTML("beforeend", `<article class="feature">
-<div class="feature__pic">${windowShow(first, "16 / 6.6", -0.8, STICKERS.feature)}</div>
+<div class="feature__pic">${windowShow(first, "16 / 10", -0.8, STICKERS.feature)}</div>
 <div class="feature__text">
 <h3 class="feature__name">${esc(first.name)}</h3>
 <p class="feature__tag">${esc(first.tagline)}</p>
 <p class="feature__desc">${esc(first.text)}</p>
 ${facts([["Built with", first.built], ["When", first.when]], "facts facts--lg")}
+${projLinks(first)}
 </div></article>`);
-    if (!rest.length) return;
-    box.insertAdjacentHTML("beforeend", `<div class="three">${rest.map((p) => {
-      const show = p.show === "phone" ? phoneShow(p) : p.show === "gba" ? gbaShow(p) : `<div class="show__frame">${windowShow(p, "16 / 9.6", 0.7, STICKERS.window)}</div>`;
+    if (rest.length) box.insertAdjacentHTML("beforeend", `<div class="three">${rest.map((p) => {
+      const show = p.show === "phone" ? phoneShow(p) : p.show === "gba" ? gbaShow(p) : `<div class="show__frame">${windowShow(p, "16 / 10", 0.7, STICKERS.window)}</div>`;
       return `<article><div class="show">${show}</div>
 <h3 class="proj__name">${esc(p.name)}</h3>
 <p class="proj__tag">${esc(p.tagline)}</p>
 <p class="proj__desc">${esc(p.text)}</p>
-${facts([["Built with", p.built], ["When", p.when]])}</article>`;
+${facts([["Built with", p.built], ["When", p.when]])}
+${projLinks(p)}</article>`;
     }).join("")}</div>`);
+    const more = SITE.moreProjects || [];
+    if (more.length) box.insertAdjacentHTML("beforeend", `<ul class="also">${more.map((m) =>
+      `<li><span class="also__label">Also</span> <strong>${esc(m.name)}</strong>, ${esc(m.text)}${m.built || m.when ? ` <span class="also__meta">(${esc([m.built, m.when].filter(Boolean).join(", "))})</span>` : ""}</li>`).join("")}</ul>`);
   }
 
   /* ---------- art collage ---------- */
@@ -438,7 +502,7 @@ ${cap}</figure>`;
   fillLinks();
   pathRow($("education-row"), SITE.education, false);
   pathRow($("work-row"), SITE.work, true);
-  renderBadge(); renderSkills(); renderCutouts(); renderProjects(); renderArt();
+  renderBadge(); renderSkills(); renderCutouts(); renderProjects(); wireShots(); wireGba(); renderArt();
 
   const page = new Page();
   page.buildRing();

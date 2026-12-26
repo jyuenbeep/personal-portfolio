@@ -35,6 +35,8 @@ html, body { overflow-x: hidden; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 .wrap { position: relative; max-width: 1600px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .tap { padding: 11px 0; }
+.tap--icon { display: inline-flex; align-items: center; gap: .42em; }
+.tap__icon { flex: none; display: block; }
 
 /* empty picture slot: digit texture with a label */
 .slot { background: #E9ECFF url(images/digit-texture.svg) center/cover; display: flex; align-items: center; justify-content: center; font-weight: 600; }
@@ -111,6 +113,8 @@ html, body { overflow-x: hidden; }
   position: relative; background-color: var(--blue); color: #FFFFFF;
   background-image: linear-gradient(rgba(255,255,255,0.30) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.30) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.13) 1px, transparent 1px);
   background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
+  /* the grid stays put while the page scrolls over it (phones that ignore this just scroll it) */
+  background-attachment: fixed;
 }
 .desk { position: relative; z-index: 3; max-width: 1600px; margin: 0 auto; box-sizing: border-box; padding: 68px var(--gutter) 0; display: flex; align-items: flex-end; justify-content: space-between; }
 .obj { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #FFFFFF; }
@@ -221,6 +225,20 @@ html, body { overflow-x: hidden; }
 .window__bar svg { display: block; }
 .window__shot { display: block; width: 100%; aspect-ratio: var(--ratio); object-fit: cover; object-position: top; }
 .window .slot { width: 100%; aspect-ratio: var(--ratio); font-size: 18px; }
+.window { position: relative; }
+/* screenshot strip: swipe, scroll or use the arrows (bottom left, clear of the sticker) */
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots > .window__shot { flex: 0 0 100%; scroll-snap-align: start; }
+video.window__shot { background: #000000; }
+.shots:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.shots__nav { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; background: #000000; color: #FFFFFF; font-family: var(--pixel); font-size: 16px; line-height: 1; box-shadow: 0 2px 6px rgba(0, 6, 46, 0.3); }
+.shots__btn { width: 38px; height: 38px; border: 0; background: none; color: #FFFFFF; font: 600 18px var(--sans); cursor: pointer; }
+.shots__btn:hover { background: var(--blue); }
+.shots__count { min-width: 4ch; text-align: center; }
+.proj__links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+.proj__links a { display: inline-flex; align-items: center; gap: 7px; }
+.proj__icon { flex: none; }
 .sticker { position: absolute; height: auto; transform: rotate(var(--r)); }
 .feature__name { margin: 0 0 0 -0.04em; font-weight: 600; font-size: clamp(50px, 5vw, 74px); line-height: 0.95; letter-spacing: -0.06em; }
 .feature__tag { margin: 12px 0 14px; font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
@@ -232,7 +250,7 @@ html, body { overflow-x: hidden; }
 .facts--lg { font-size: 16px; }
 .facts--lg dt { flex-basis: 84px; }
 .three { margin-top: 76px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 52px; align-items: start; }
-.show { height: 306px; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; }
+.show { height: 340px; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; }
 .show__frame { position: relative; width: 100%; }
 .proj__name { margin: 0 0 0 -0.04em; font-weight: 600; font-size: clamp(38px, 2.95vw, 43px); line-height: 1; letter-spacing: -0.055em; }
 .proj__tag { margin: 9px 0 13px; font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
@@ -252,10 +270,30 @@ html, body { overflow-x: hidden; }
 .gba__screen { position: relative; width: 216px; height: 144px; background: #FFFFFF; font-family: var(--pixel); font-weight: 400; text-align: center; overflow: hidden; }
 .gba__screen > span { position: absolute; }
 .gba__shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+video.gba__shot { background: #000000; }
+
+/* one-line mentions under the projects */
+.also { margin: 64px 0 0; padding: 18px 0 0; border-top: 1px solid #000000; list-style: none; font-size: 17px; line-height: 1.47; }
+.also li + li { margin-top: 8px; }
+.also__label { margin-right: 6px; font-family: var(--pixel); font-weight: 400; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); }
+.also__meta { color: var(--muted); }
+
+/* hover a project's picture to see it bigger (mouse only; the grid's outer columns grow inward) */
+@media (hover: hover) and (min-width: 1061px) {
+  .feature__pic, .show__frame, .gba { transition: transform .25s ease-out; }
+  .feature__pic { transform-origin: left center; }
+  .feature__pic:hover, .feature__pic:focus-within { z-index: 20; transform: scale(1.14); }
+  .three > article { position: relative; }
+  .three > article:has(.show > :hover, .show > :focus-within) { z-index: 20; }
+  .three > article:nth-child(3n+1) .show > * { transform-origin: left center; }
+  .three > article:nth-child(3n) .show > * { transform-origin: right center; }
+  .show__frame:hover, .show__frame:focus-within { transform: scale(1.45); }
+  .gba:hover, .gba:focus-within { transform: rotate(0deg) scale(1.5); }
+}
 
 /* art collage */
 .art { padding-top: clamp(84px, 7.4vw, 112px); padding-bottom: 24px; }
-.pile { position: relative; isolation: isolate; width: 82%; margin-left: auto; aspect-ratio: 1360 / 784; margin-top: -10.6vw; }
+.pile { position: relative; isolation: isolate; width: 82%; margin-left: auto; aspect-ratio: 1360 / 784; margin-top: calc(-10.6 * min(1vw, 16px)); } /* stops at 1600px, like .wrap, so zooming out can't pull it over the title */
 .back img { position: absolute; transform: rotate(var(--r)); max-width: none; }
 .piece { margin: 0; position: absolute; transition: transform .2s ease-out; }
 .piece:hover { transform: translateY(-8px); }
@@ -398,4 +436,5 @@ html, body { overflow-x: hidden; }
   .spinning, .cursor, .unfold { animation: none; }
   .sheet, .sheet.lit, .job .crest { transition: none; }
   .hero, .obj img, .piece, .book, .ink img, .ink::after { transition: none; }
+  .feature__pic, .show__frame, .gba { transition: none; }
 }

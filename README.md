@@ -24,7 +24,7 @@ Earlier versions are kept on the `v1`, `v2` and `v3` branches (`v3` is the macOS
 Common edits, all in `content.js`:
 
 - **Art:** set `title` (and optionally `medium`, `year`) on each piece. Captions stay hidden until a piece has a title.
-- **Project screenshots:** save the image in `images/` and set `screenshot` on the project. The GBA game can take one too.
+- **Project screenshots:** save images in `images/projects/` and list them in the project's `shots` (more than one becomes a swipeable strip with arrows). A recording is `{ video, poster, alt }`: an MP4 that plays muted on a loop while its slide is on screen (with reduced motion it waits for a click). `links` adds GitHub or demo links under the text. The GBA game takes a `video` and `poster` (played on the drawn console's 3:2 screen, the same way) or a single `screenshot`.
 - **Logos:** set a logo to `null` to show the plain name instead (logos are trademarks; Georgia Tech and Northeastern ask for approval before use). `badgeSticker` is the Buzz sticker.
 - **Interests:** add or remove cards freely. `technical: true` makes a card black. The ring and the Technical / Non-technical buttons adapt.
 
@@ -46,7 +46,7 @@ Not decided yet, so the section shows four placeholder tracks. For a hand-picked
 ## Before launch
 
 - [ ] Art captions (title, medium, year) for the six pieces, and confirm the drawings and their order
-- [ ] Schematic and SecureHub screenshots (they show empty slots now)
+- [x] Schematic, Compass AI and SecureHub screenshots
 - [x] Goodreads shelf connected
 - [ ] Optional: Goodreads library export for exact page counts and dates finished
 - [ ] Music: replace the placeholder `tracks` in content.js, or pick Last.fm
