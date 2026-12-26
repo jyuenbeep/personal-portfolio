@@ -30,6 +30,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #000; outline-offset:
 img { max-width: 100%; }
 
 .page { background: #FFFFFF; color: #000000; font-family: var(--sans); font-size: 17px; line-height: 1.45; overflow-x: clip; }
+/* nothing may widen the page on phones: older Safari ignores clip, so hide as a fallback */
+html, body { overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 .wrap { position: relative; max-width: 1600px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .tap { padding: 11px 0; }
 
@@ -88,7 +91,10 @@ img { max-width: 100%; }
 .strap { position: absolute; left: 50%; bottom: calc(100% - 26px); width: 26px; height: 190px; margin-left: -13px; background: var(--blue); }
 .badge__card { position: relative; background: #FFFFFF; border-radius: 16px; padding: calc(44px * var(--k)) calc(16px * var(--k)) calc(18px * var(--k)); box-shadow: 0 2px 4px rgba(0, 6, 46, 0.2), 0 12px 28px rgba(0, 6, 46, 0.22); }
 .badge__hole { position: absolute; left: 50%; top: calc(15px * var(--k)); width: 58px; height: 13px; margin-left: -29px; border-radius: 7px; background: var(--blue); box-shadow: inset 0 2px 3px rgba(0, 6, 46, 0.5); }
-.badge__photo, .badge .slot { display: block; width: 100%; height: calc(270px * var(--k)); aspect-ratio: auto; object-fit: cover; object-position: 50% 48%; }
+.badge__photo, .badge .slot { display: block; width: 100%; --ph: calc(270px * var(--k)); height: var(--ph); aspect-ratio: auto; object-fit: cover; }
+/* frame starts just above the hair (25% down the 2:3 photo) and shows as much torso as fits */
+#badge-photo { container-type: inline-size; }
+.badge__photo { object-position: 50% max(-37.5cqw, calc(var(--ph) - 150cqw)); }
 .badge__title { margin: calc(14px * var(--k)) 0 calc(12px * var(--k)); font-family: var(--serif); font-weight: 400; font-size: max(22px, calc(32px * var(--k))); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
 .badge__facts { margin: 0; font-size: max(12.5px, calc(15px * var(--k))); line-height: 1.35; }
 .badge__facts > div { display: flex; gap: calc(14px * var(--k)); padding: calc(7px * var(--k)) 0; border-top: 1px solid #B9BFD0; }
@@ -341,7 +347,7 @@ img { max-width: 100%; }
 @media (max-width: 1060px) {
   .three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { position: relative; left: auto; top: auto; width: min(86%, 380px); margin: 0 auto; }
-  .badge__photo, .badge .slot { height: auto; aspect-ratio: 1 / 1.08; }
+  .badge__photo, .badge .slot { --ph: 108cqw; height: var(--ph); aspect-ratio: auto; }
   .stagger { margin-top: 0; }
   .desk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; align-items: end; }
   .obj img { height: auto; max-height: 190px; }
@@ -366,6 +372,26 @@ img { max-width: 100%; }
   .sheet { padding: 70px 22px 72px !important; }
   .sticker { width: 96px !important; right: -6px !important; bottom: -34px !important; }
   .cursor { left: 17%; }
+  /* phones: keep everything inside the screen and trim the scroll length */
+  .sheet__bg { left: -10px; width: calc(100% + 20px); }
+  .intro__text { font-size: 22px; }
+  .badge { flex-basis: auto; width: min(300px, 86%); margin: 0 auto 36px; }
+  .mid { top: auto; bottom: 66px; z-index: 300; transform: translateX(-50%); }
+  .orb { top: 40%; }
+  .mid__name { font-size: 40px; white-space: normal; text-wrap: balance; }
+  .mid__name.is-long { font-size: 30px; }
+  .mid__line { font-size: 16px; }
+  .ring { height: 500px; }
+  .reading { gap: 40px; }
+  .book-card { margin: 0 6px 6px; padding: 20px 16px 22px; }
+  .book-card:has(.book-card__cover:not([hidden])) { gap: 14px; }
+  .book-card__cover { width: 76px; }
+  .book-card__title { font-size: 25px; }
+  .book-card__author { font-size: 16px; margin-top: 8px; }
+  .book-card__meta { font-size: 15px; margin-top: 12px; }
+  .music { gap: 36px; padding-bottom: 96px; }
+  .music__disc { flex: none; width: min(280px, 80%); margin: 0 auto; }
+  .airmail__to a { font-size: 6.2vw; }
 }
 @media (max-width: 380px) { .gba { zoom: .8; } }
 @media (prefers-reduced-motion: reduce) {

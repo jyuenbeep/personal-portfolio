@@ -198,7 +198,8 @@ ${cap}</figure>`;
       const ring = this.ring;
       const cards = ring.querySelectorAll(".orb"), n = cards.length, w = ring.offsetWidth, small = w < 700;
       if (!n) return;
-      const rx = small ? Math.max(230, w * 0.62) : Math.min(560, w * 0.415), ry = small ? 152 : 166, k = small ? 0.8 : Math.min(1, 0.72 + w / 4800);
+      const phone = w < 520;
+      const rx = phone ? w * 0.42 : small ? Math.max(230, w * 0.62) : Math.min(560, w * 0.415), ry = phone ? 120 : small ? 152 : 166, k = phone ? 0.62 : small ? 0.8 : Math.min(1, 0.72 + w / 4800);
       let best = -2, front = 0;
       cards.forEach((el, i) => {
         const a = i * 2 * Math.PI / n + this.turn, c = Math.cos(a), d = (c + 1) / 2;
@@ -296,7 +297,7 @@ ${cap}</figure>`;
         const [bg, fg] = SPINES[c];
         const w = b.pages ? Math.max(44, Math.round(b.pages / 4.6)) : 64;
         const h = 205 + (hash((b.id || "") + b.title + b.author) % 126); // same height on every load
-        return `<button type="button" class="book${bg === "#FFFFFF" ? " is-white" : ""}" data-pick="${i}" aria-pressed="false" aria-label="${esc(b.title)} by ${esc(b.author)}" data-w="${w}" style="width: ${w}px; height: ${h}px; --bg: ${bg}; --fg: ${fg}"><span class="book__title">${esc(b.title)}</span></button>`;
+        return `<button type="button" class="book${bg === "#FFFFFF" ? " is-white" : ""}" data-pick="${i}" aria-pressed="false" aria-label="${esc(b.title)} by ${esc(b.author)}" data-w="${w}" data-h="${h}" style="width: ${w}px; height: ${h}px; --bg: ${bg}; --fg: ${fg}"><span class="book__title">${esc(b.title)}</span></button>`;
       }).join("");
       $("books").querySelectorAll(".book").forEach((el) => el.addEventListener("click", () => this.setState({ book: Number(el.dataset.pick) })));
     }
@@ -334,8 +335,18 @@ ${cap}</figure>`;
       if (!all.length) return;
       const room = shelf.parentElement.clientWidth - 3 * (all.length - 1);
       const total = all.reduce((s, el) => s + Number(el.dataset.w), 0);
-      const f = Math.min(1, room / total);
-      all.forEach((el) => { el.style.width = Math.max(30, Math.floor(Number(el.dataset.w) * f)) + "px"; });
+      const MIN = 30, ws = all.map((el) => Number(el.dataset.w));
+      // scale the wider spines down; thin ones stop at MIN, so rescale the rest until it all fits
+      let f = Math.min(1, room / total);
+      for (let k = 0; k < 4 && f < 1; k++) {
+        const fixed = ws.filter((w) => w * f < MIN).length * MIN, flex = ws.filter((w) => w * f >= MIN).reduce((s, w) => s + w, 0);
+        if (flex) f = Math.min(1, (room - fixed) / flex);
+      }
+      const tall = Math.max(0.72, f); // shorter spines on a narrow shelf
+      all.forEach((el, i) => {
+        el.style.width = Math.max(MIN, Math.floor(ws[i] * f)) + "px";
+        el.style.height = Math.round(Number(el.dataset.h) * tall) + "px";
+      });
     }
     renderTracks() {
       $("tracks").innerHTML = this.tracks.map((t, i) => `<button type="button" class="track" data-pick="${i}" aria-pressed="false"><span class="track__title">${esc(t.title)}</span><span>${esc(t.artist)}</span></button>`).join("");
