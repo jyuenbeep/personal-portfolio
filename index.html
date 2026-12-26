@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
-<script src="content.js?v=6" defer></script>
-<script src="script.js?v=6" defer></script>
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="content.js?v=7" defer></script>
+<script src="script.js?v=7" defer></script>
 </head>
 <body>
 <div class="page">
@@ -204,9 +204,12 @@
 <div><h2 aria-label="Reading" class="cutout cutout--reading" data-word="Reading"></h2></div>
 <div aria-live="polite" class="book-card">
 <img src="images/clipping-pale.svg" alt="" class="book-card__bg" loading="lazy"><img src="images/tape.svg" alt="" class="tape" loading="lazy" style="left: 50%; top: -34px; margin-left: -52px; --r: -4deg">
+<img id="book-cover" class="book-card__cover" alt="" hidden>
+<div class="book-card__text">
 <p class="book-card__title"><a id="book-title"></a></p>
 <p class="book-card__author" id="book-author"></p>
 <p class="book-card__meta" id="book-meta"></p>
+</div>
 </div>
 </div>
 <div class="reading__shelf">

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T00:46:07Z",
+  "updatedAt": "2026-12-26T00:51:56Z",
   "books": [
     {
       "id": null,
@@ -8,7 +8,8 @@
       "pages": 156,
       "rating": 4,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/8280934621?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/8280934621?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/791a5fb364f0.jpg"
     },
     {
       "id": null,
@@ -17,7 +18,8 @@
       "pages": null,
       "rating": 3,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/5430792687?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/5430792687?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/547bd5b8a8c9.jpg"
     },
     {
       "id": null,
@@ -26,7 +28,8 @@
       "pages": 242,
       "rating": 4,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/8179434996?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/8179434996?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/7d0b7ec1a498.jpg"
     },
     {
       "id": null,
@@ -35,7 +38,8 @@
       "pages": 304,
       "rating": 4,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/8179456507?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/8179456507?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/f6dd88ee3e7a.jpg"
     },
     {
       "id": null,
@@ -44,7 +48,8 @@
       "pages": 613,
       "rating": 5,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/8179460656?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/8179460656?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/4c7773f6b2a1.jpg"
     },
     {
       "id": null,
@@ -53,7 +58,8 @@
       "pages": 253,
       "rating": 5,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/5430781852?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/5430781852?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/6a4ad1207896.jpg"
     },
     {
       "id": null,
@@ -62,7 +68,8 @@
       "pages": 231,
       "rating": 4,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/5197850505?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/5197850505?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/160e85a00ad1.jpg"
     },
     {
       "id": null,
@@ -71,7 +78,8 @@
       "pages": 438,
       "rating": 5,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/8286024848?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/8286024848?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/4a1cef70bd1a.jpg"
     },
     {
       "id": null,
@@ -80,7 +88,8 @@
       "pages": 560,
       "rating": 4,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/5197856078?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/5197856078?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/f984458ea9b3.jpg"
     },
     {
       "id": null,
@@ -89,7 +98,8 @@
       "pages": 256,
       "rating": 5,
       "dateRead": null,
-      "url": "https://www.goodreads.com/review/show/5197853930?utm_medium=api&utm_source=custom_widget"
+      "url": "https://www.goodreads.com/review/show/5197853930?utm_medium=api&utm_source=custom_widget",
+      "cover": "images/covers/8de62d1eb27f.jpg"
     }
   ]
 }

@@ -30,10 +30,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/books.json; then echo "No change."; exit 0; fi
+          if [ -z "$(git status --porcelain -- data/books.json images/covers)" ]; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/books.json
+          git add -A data/books.json images/covers
           git commit -m "Update bookshelf"
           git push
           # pushes made with this token don't always start a Pages build, so ask for one

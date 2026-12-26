@@ -300,6 +300,34 @@ ${cap}</figure>`;
       }).join("");
       $("books").querySelectorAll(".book").forEach((el) => el.addEventListener("click", () => this.setState({ book: Number(el.dataset.pick) })));
     }
+    // spines with a cover: the art across the top, the rest in the cover's own color
+    paintSpines() {
+      $("books").querySelectorAll(".book").forEach((el, i) => {
+        const b = this.books[i]; if (!b || !b.cover) return;
+        const img = new Image();
+        img.onload = () => {
+          el.classList.add("has-cover"); el.classList.remove("is-white");
+          el.style.setProperty("--img", `url("${b.cover}")`);
+          try {
+            const c = document.createElement("canvas"); c.width = 12; c.height = 18;
+            const x = c.getContext("2d"); x.drawImage(img, 0, 0, 12, 18);
+            const d = x.getImageData(0, 0, 12, 18).data;
+            // average the lower two thirds of the cover, leaning toward its more colorful pixels
+            let r = 0, g = 0, bl = 0, n = 0;
+            for (let p = 12 * 6 * 4; p < d.length; p += 4) {
+              const w = 1 + (Math.max(d[p], d[p + 1], d[p + 2]) - Math.min(d[p], d[p + 1], d[p + 2])) / 40;
+              r += d[p] * w; g += d[p + 1] * w; bl += d[p + 2] * w; n += w;
+            }
+            r = Math.round(r / n); g = Math.round(g / n); bl = Math.round(bl / n);
+            const lum = (0.2126 * r + 0.7152 * g + 0.0722 * bl) / 255;
+            el.style.setProperty("--bg", `rgb(${r} ${g} ${bl})`);
+            el.style.setProperty("--fg", lum > 0.55 ? "#000000" : "#FFFFFF");
+          } catch (e) { /* keep the palette color */ }
+        };
+        img.src = b.cover;
+      });
+    }
+
     // shrink spines evenly when the shelf is wider than its column, so every book stays in view
     fitShelf() {
       const shelf = $("books"), all = [...shelf.querySelectorAll(".book")];
@@ -325,6 +353,8 @@ ${cap}</figure>`;
       }
       const b = this.books[this.state.book];
       if (b) {
+        const cv = $("book-cover");
+        if (b.cover) { cv.src = b.cover; cv.alt = `Cover of ${b.title}`; cv.hidden = false; } else { cv.hidden = true; cv.removeAttribute("src"); }
         const t = $("book-title"); t.textContent = b.title;
         if (b.url) t.href = b.url; else t.removeAttribute("href");
         $("book-author").textContent = b.author;
@@ -425,7 +455,7 @@ ${cap}</figure>`;
       const books = (data && Array.isArray(data.books) ? data.books : []).filter((b) => b && b.title).slice(0, 10);
       if (!books.length) return;
       page.books = books; page.state.book = 0;
-      page.renderBooks(); page.fitShelf(); page.render();
+      page.renderBooks(); page.fitShelf(); page.paintSpines(); page.render();
     })
     .catch(() => {});
 })();

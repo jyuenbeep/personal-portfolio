@@ -6,12 +6,12 @@
 
 const RATING_WORDS = { "did not like it": 1, "it was ok": 2, "liked it": 3, "really liked it": 4, "it was amazing": 5 };
 
-// Newest books on a user's "read" shelf: [{ id, title, author, rating, url }]
+// Newest books on a user's "read" shelf: [{ id, title, author, rating, url, cover }]
 export async function fetchReadShelf(userId, { count = 10 } = {}) {
   if (!/^\d+$/.test(String(userId))) throw new Error("Goodreads user ID should be digits only");
   const params = new URLSearchParams({
     shelf: "read", sort: "date_read", order: "d", num_books: String(Math.min(count, 100)),
-    show_title: "1", show_author: "1", show_rating: "1", show_cover: "0", show_review: "0", show_tags: "0",
+    show_title: "1", show_author: "1", show_rating: "1", show_cover: "1", cover_size: "medium", show_review: "0", show_tags: "0",
     // Goodreads caches widgets by id and serves stale books for a reused one
     widget_id: String(Date.now()) + Math.floor(Math.random() * 1e6),
   });
@@ -33,6 +33,9 @@ export function parseWidget(script) {
     const author = match(chunk, /class="gr_custom_author[^"]*"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/);
     const stars = match(chunk, /staticStars[^"]*"[^>]*title="([^"]*)"/);
     const id = match(chunk, /\/book\/show\/(\d+)/);
+    // cover of the edition on the shelf; the size suffix (._SX98_) is swapped for a larger one
+    const img = match(chunk, /<img[^>]*src="(https:\/\/[^"]*\/books\/[^"]+)"/);
+    const cover = img && !/nophoto/i.test(img) ? decode(img).replace(/\._S[XY]\d+_\./, "._SY475_.") : null;
     if (!title) continue;
     books.push({
       id: id || null,
@@ -40,6 +43,7 @@ export function parseWidget(script) {
       author: clean(author || ""),
       rating: RATING_WORDS[clean(stars || "").toLowerCase()] || null,
       url: id ? `https://www.goodreads.com/book/show/${id}` : titleHref ? decode(titleHref) : null,
+      cover,
     });
   }
   return books;

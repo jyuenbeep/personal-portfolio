@@ -6,12 +6,30 @@
 //    Goodreads library export by scripts/import-goodreads-csv.mjs)
 // 3. For new books not in the export yet, page counts from Open Library, only on a confident match
 // If anything fails or comes back empty, the last good data/books.json is left as it is.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink, access } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { fetchReadShelf } from "./goodreads.mjs";
 
 const OUT = new URL("../data/books.json", import.meta.url);
 const DETAILS = new URL("../data/goodreads-details.json", import.meta.url);
 const COUNT = 10;
+const COVERS = new URL("../images/covers/", import.meta.url);
+
+// Save a cover into images/covers/ so visitors never load anything from Goodreads.
+// Named by a hash of its URL, so an unchanged cover is not downloaded again.
+async function saveCover(src) {
+  if (!src || !/^https:\/\/[^/]*gr-assets\.com\//.test(src)) return null;
+  const name = createHash("sha1").update(src).digest("hex").slice(0, 12) + ".jpg";
+  const file = new URL(name, COVERS);
+  try { await access(file); return "images/covers/" + name; } catch {}
+  const res = await fetch(src, { headers: { "User-Agent": "personal-site-bookshelf/1.0" } });
+  if (!res.ok || !/^image\//.test(res.headers.get("content-type") || "")) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > 1_000_000) return null;
+  await mkdir(COVERS, { recursive: true });
+  await writeFile(file, buf);
+  return "images/covers/" + name;
+}
 
 const readJson = async (url, fallback) => { try { return JSON.parse(await readFile(url, "utf8")); } catch { return fallback; } };
 export const norm = (s) => String(s || "").toLowerCase().replace(/\(.*?\)/g, "").split(":")[0].normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
@@ -48,6 +66,8 @@ async function main() {
     const old = before.get(b.id || keyOf(b)) || {};
     let pages = extra.pages || old.pages || null;
     if (!pages) { try { pages = await openLibraryPages(b.title, b.author); } catch { pages = null; } }
+    let cover = null;
+    try { cover = await saveCover(b.cover); } catch { cover = null; }
     books.push({
       id: b.id,
       title: b.title,
@@ -56,8 +76,13 @@ async function main() {
       rating: b.rating || extra.rating || null,
       dateRead: extra.dateRead || old.dateRead || null,
       url: b.url,
+      cover: cover || old.cover || null,
     });
   }
+
+  // drop covers of books that have left the shelf
+  const keep = new Set(books.map((b) => b.cover && b.cover.split("/").pop()));
+  try { for (const f of await readdir(COVERS)) if (f.endsWith(".jpg") && !keep.has(f)) await unlink(new URL(f, COVERS)); } catch {}
 
   if (JSON.stringify(books) === JSON.stringify(previous.books)) { console.log("Shelf unchanged."); return; }
   await writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString().replace(/\.\d+Z$/, "Z"), books }, null, 2) + "\n");
